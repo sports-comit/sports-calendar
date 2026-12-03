@@ -797,12 +797,13 @@
       padding: 6px 8px;
       border-radius: 6px;
       border: 1px solid var(--border-dark);
+      white-space: pre-line;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header (Uncut desktop view, clean mobile title) -->
+  <!-- Top Navigation Header -->
   <header class="top-bar">
     <div class="brand-container">
       <img src="logo.png" alt="وزارة التربية والتعليم" class="brand-logo" onerror="this.style.display='none';" />
@@ -812,7 +813,6 @@
       </div>
     </div>
     
-    <!-- Desktop action buttons: aligned on the other side on PC -->
     <div class="header-actions desktop-actions">
       <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
         &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
@@ -835,7 +835,7 @@
     <button class="carousel-nav-btn" id="scrollNextBtn" title="Next">&#8249;</button>
   </nav>
 
-  <!-- Mobile Action Bar: Located right above the calendar & under tournament names -->
+  <!-- Mobile Action Bar -->
   <div class="mobile-actions-bar">
     <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
       &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
@@ -941,6 +941,8 @@
     const bilingualDictionary = {
       "مدرسة مدينة عيسى الثانوية للبنين": "Isa Town Secondary Boys School",
       "مدرسة مدينة عيسى الثانوية": "Isa Town Secondary School",
+      "مدرسة مدينة عيسى الثانوي": "Isa Town Secondary School",
+      "مدرسة مدينة عيسى": "Isa Town Secondary School",
       "مركز ناصر العلمي والتقني": "Nasser Vocational Training Centre (NVTC)",
       "مدرسة بيان البحرين": "Bahrain Bayan School",
       "مدرسة الحكمة الدولية": "Al Hekma International School",
@@ -953,22 +955,38 @@
       "مدرسة الابداع الخاصة": "Al Ibdaa Private School",
       "مدرسة أحمد العمران الثانوية": "Ahmed Al Omran Secondary School",
       "مدرسة أحمد العمران": "Ahmed Al Omran Secondary School",
+      "مدرسة احمد العمران": "Ahmed Al Omran Secondary School",
+      "احمد العمران": "Ahmed Al Omran Secondary School",
       "مدرسة النعيم الثانوية": "Al Naim Secondary School",
+      "مدرسة النعيم الثانوي": "Al Naim Secondary School",
       "مدرسة النور العالمية": "Al Noor International School",
       "مدارس الفلاح الخاصة": "Al Falah Private Schools",
       "مدرسة الجابرية الثانوية الصناعية": "Al Jabriya Technical Secondary School",
       "مدرسة الهداية الخليفية الثانوية": "Al Hidaya Al Khalifia Secondary School",
       "مدرسة الهداية الخليفية": "Al Hidaya Al Khalifia Secondary School",
       "المدرسة البريطانية في البحرين": "British School of Bahrain (BSB)",
+      "مدرسة البريطانية": "British School of Bahrain (BSB)",
       "مدرسة سانت كريستوفر": "St Christopher's School",
+      "مدررسة سنت كرستوفر": "St Christopher's School",
       "مدرسة الشيخ عبد الله بن عيسى": "Shaikh Abdullah bin Isa Secondary School",
       "مدرسة الشيخ عبدالله بن عيسى": "Shaikh Abdullah bin Isa Secondary School",
+      "مدرسة الشيخ عبدالله بن عيسى الصناعية": "Shaikh Abdullah bin Isa Technical School",
       "مدرسة المحرق الثانوية": "Muharraq Secondary School",
+      "مدرسة المحرق": "Muharraq Secondary School",
       "مدرسة التعاون الثانوية": "Al Taawon Secondary School",
+      "مدرسة التعاون": "Al Taawon Secondary School",
       "مدرسة الرفاع الغربي": "West Riffa Secondary School",
       "مدرسة غازي القصيبي الثانوية للبنات": "Ghazi Al Gosaibi Secondary Girls School",
       "مدرسة غازي القصيبي": "Ghazi Al Gosaibi Secondary Girls School",
       "مدرسة خولة الثانوية": "Khawla Secondary Girls School",
+      "مدرسة الروابي الخاصة": "Al Rawabi Private School",
+      "مدرسة الروابي": "Al Rawabi Private School",
+      "مدرسة لؤلؤة الخليج العربي": "Lulwa Al Khaleej Al Arabi School",
+      "مدرسة عبدالرحمن كانو الدولي": "Abdul Rahman Kanoo International School (ARKIS)",
+      "مدرسة عبدالرحمن كانو الدولية": "Abdul Rahman Kanoo International School (ARKIS)",
+      "المدرسة الأمريكية": "American School of Bahrain",
+      "مدرسة الرجاء الخاصة": "Al Raja School",
+      "مدرسة البحرين الهندية": "The Indian School Bahrain",
       "المرحلة الإعدادية - بنين": "Intermediate Boys Division",
       "تصفيات المرحلة الإعدادية (بنين)": "Intermediate Boys Division",
       "المرحلة الثانوية - بنات": "Secondary Girls Division",
@@ -1005,6 +1023,7 @@
       "الفائز من مباراة 29": "Winner Match 29",
       "الفائز من مباراة 30": "Winner Match 30",
       "نادي مدينة عيسى": "Isa Town Sports Club",
+      "انادي مدينة عيسى": "Isa Town Sports Club",
       "نادي الاتحاد الرياضي": "Al Ittihad Sports Club",
       "استاد مدينة خليفة الرياضية": "Khalifa Sports City Stadium",
       "صالة الاتحاد بالماحوز": "BBA Arena (Um Al Hassam)",
@@ -1247,14 +1266,6 @@
         ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "المدرسة البريطانية في البحرين", teamB: "مدرسة سانت كريستوفر", location: "نادي الاتحاد الرياضي", notes: "الجولة الأولى - المجموعة الرابعة" },
         en: { tournament: "Nasser bin Hamad Football Cup", teamA: "British School of Bahrain (BSB)", teamB: "St Christopher's School", location: "Al Ittihad Sports Club", notes: "Round 1 - Group 4" }
       },
-      { id: "BB-01", pageKey: "basketball", date: "2026-11-15", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة خالد بن حمد للسلة", teamA: "مدرسة أحمد العمران", teamB: "مدرسة الشيخ عبد الله بن عيسى", location: "صالة الاتحاد بالماحوز", notes: "دور المجموعات - مباراة 1" },
-        en: { tournament: "Khalid bin Hamad Basketball Cup", teamA: "Ahmed Al Omran Secondary School", teamB: "Shaikh Abdullah bin Isa Secondary School", location: "BBA Arena (Um Al Hassam)", notes: "Group Stage Opener" }
-      },
-      { id: "BB-02", pageKey: "basketball", date: "2026-11-15", time: "09:30 AM", score: "",
-        ar: { tournament: "بطولة خالد بن حمد للسلة", teamA: "مدرسة الرفاع الشرقي", teamB: "مدرسة المحرق الثانوية", location: "صالة الاتحاد بالماحوز", notes: "دور المجموعات - مباراة 2" },
-        en: { tournament: "Khalid bin Hamad Basketball Cup", teamA: "East Riffa Secondary School", teamB: "Muharraq Secondary School", location: "BBA Arena (Um Al Hassam)", notes: "Group Stage (Match 2)" }
-      },
       { id: "ES-01", pageKey: "esports", date: "2026-11-08", time: "08:30 AM", score: "2 - 0",
         ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "تصفيات المرحلة الإعدادية (بنين)", teamB: "تصفيات تمهيدية", location: "صالة وزارة التربية (مدينة عيسى)", notes: "اليوم الأول: إعدادي بنين" },
         en: { tournament: "MOE Esports Championship", teamA: "Intermediate Boys Division", teamB: "Preliminary Qualifiers", location: "Ministry of Education Hall (Isa Town)", notes: "Day 1: Intermediate Boys" }
@@ -1290,6 +1301,107 @@
 
     let activeRoster = [...baseVerifiedMatches];
     let mediaGallery = [];
+
+    // Quote-aware RFC-4180 CSV parser: safely handles commas and newlines inside cells
+    function parseCSV(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentCell = "";
+      let insideQuotes = false;
+      const cleanText = (csvText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+
+        if (char === '"') {
+          if (insideQuotes && nextChar === '"') {
+            currentCell += '"';
+            i++;
+          } else {
+            insideQuotes = !insideQuotes;
+          }
+        } else if (char === "," && !insideQuotes) {
+          currentRow.push(currentCell.trim());
+          currentCell = "";
+        } else if (char === "\n" && !insideQuotes) {
+          currentRow.push(currentCell.trim());
+          if (currentRow.some(c => c !== "")) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentCell = "";
+        } else {
+          currentCell += char;
+        }
+      }
+
+      if (currentCell !== "" || currentRow.length > 0) {
+        currentRow.push(currentCell.trim());
+        if (currentRow.some(c => c !== "")) {
+          rows.push(currentRow);
+        }
+      }
+
+      return rows;
+    }
+
+    // Automatically maps column positions from Row 1 headers (with safe fallback to A-J indexes)
+    function buildHeaderMap(headerRow) {
+      const defaults = {
+        matchId: 0,
+        tournament: 1,
+        teamA: 2,
+        teamB: 3,
+        date: 4,
+        time: 5,
+        location: 6,
+        score: 7,
+        status: 8,
+        notes: 9
+      };
+
+      if (!Array.isArray(headerRow) || headerRow.length === 0) {
+        return defaults;
+      }
+
+      const normalized = headerRow.map(h => (h || "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, ""));
+      const findCol = (keywords, fallback) => {
+        const idx = normalized.findIndex(h => keywords.some(kw => h === kw || h.includes(kw)));
+        return idx !== -1 ? idx : fallback;
+      };
+
+      const looksLikeHeader = normalized.some(h =>
+        h.includes("match") || h.includes("tournament") || h.includes("team") || h.includes("date") || h.includes("بطولة") || h.includes("فريق")
+      );
+
+      if (!looksLikeHeader) {
+        return defaults;
+      }
+
+      return {
+        matchId: findCol(["matchid", "id", "رقمالمباراة", "الرمز"], 0),
+        tournament: findCol(["tournament", "event", "البطولة", "الفعالية"], 1),
+        teamA: findCol(["teama", "team1", "home", "الفريقالاول", "الفريقأ"], 2),
+        teamB: findCol(["teamb", "team2", "away", "الفريقالثاني", "الفريقب"], 3),
+        date: findCol(["date", "التاريخ"], 4),
+        time: findCol(["time", "الوقت"], 5),
+        location: findCol(["location", "venue", "الموقع", "الصالة", "الملعب"], 6),
+        score: findCol(["score", "result", "النتيجة"], 7),
+        status: findCol(["status", "الحالة"], 8),
+        notes: findCol(["notes", "note", "ملاحظات"], 9)
+      };
+    }
+
+    function detectPageKey(tournamentText = "", matchId = "") {
+      const t = (tournamentText || "").toLowerCase();
+      const idPrefix = (matchId || "").toUpperCase();
+      if (idPrefix.startsWith("FB-") || t.includes("قدم") || t.includes("ناصر") || t.includes("foot")) return "football";
+      if (idPrefix.startsWith("BB-") || t.includes("سلة") || t.includes("خالد") || t.includes("basket")) return "basketball";
+      if (idPrefix.startsWith("ES-") || t.includes("إلكترونية") || t.includes("esport")) return "esports";
+      if (idPrefix.startsWith("EX-") || t.includes("طالب") || t.includes("متميز") || t.includes("award")) return "excellence";
+      return "home";
+    }
 
     function getDriveId(url) {
       if (!url) return null;
@@ -1334,63 +1446,64 @@
 
     async function syncGoogleSheetData() {
       try {
-        const res = await fetch(MATCHES_CSV_URL);
+        const res = await fetch(`${MATCHES_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
         const text = await res.text();
-        const rows = text.trim().split("\n").slice(1);
+        const parsedRows = parseCSV(text);
 
-        if (rows.length > 0) {
+        if (parsedRows.length > 1) {
+          const colMap = buildHeaderMap(parsedRows[0]);
+          const dataRows = parsedRows.slice(1);
           const sheetMatches = [];
-          rows.forEach((row, i) => {
-            const cols = row.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
-            if (cols[2] && cols[3]) {
-              const rawDate = cols[4] || "2026-11-15";
-              const rawTeamA = cols[2];
-              const rawTeamB = cols[3];
-              const rawTournament = cols[1] || "بطولة مدرسية";
-              const rawNotes = cols[9] || "";
 
-              // Remove girls matches on Nov 9 and 10 per instructions
-              const isGirlsNov9or10 = (rawDate === "2026-11-09" || rawDate === "2026-11-10") &&
-                                      (rawTeamA.includes("بنات") || rawTeamB.includes("بنات") || rawNotes.includes("بنات") || rawNotes.includes("فتيات"));
-              if (isGirlsNov9or10) return;
+          dataRows.forEach((cols, i) => {
+            const rawId = (cols[colMap.matchId] || `SH-${i + 1}`).trim();
+            const rawTournament = (cols[colMap.tournament] || "بطولة مدرسية").trim();
+            const rawTeamA = (cols[colMap.teamA] || "").trim();
+            const rawTeamB = (cols[colMap.teamB] || "").trim();
+            const rawDate = (cols[colMap.date] || "").trim();
+            const rawTime = (cols[colMap.time] || "08:30 AM").trim();
+            const rawLocation = (cols[colMap.location] || "صالة وزارة التربية والتعليم").trim();
+            const rawScore = (cols[colMap.score] || "").trim();
+            const rawStatus = (cols[colMap.status] || "").trim();
+            const rawNotes = (cols[colMap.notes] || "").trim();
 
-              let pKey = "home";
-              if (rawTournament.includes("قدم") || rawTournament.includes("ناصر") || rawTournament.toLowerCase().includes("foot")) pKey = "football";
-              else if (rawTournament.includes("سلة") || rawTournament.includes("خالد") || rawTournament.toLowerCase().includes("basket")) pKey = "basketball";
-              else if (rawTournament.includes("إلكترونية") || rawTournament.toLowerCase().includes("esport")) pKey = "esports";
-              else if (rawTournament.includes("طالب") || rawTournament.includes("متميز") || rawTournament.toLowerCase().includes("award")) pKey = "excellence";
+            if (!rawTeamA || !rawTeamB) return;
 
-              const rawLocation = cols[6] || "صالة وزارة التربية والتعليم";
+            const isGirlsNov9or10 = (rawDate === "2026-11-09" || rawDate === "2026-11-10") &&
+                                    (rawTeamA.includes("بنات") || rawTeamB.includes("بنات") || rawNotes.includes("بنات") || rawNotes.includes("فتيات"));
+            if (isGirlsNov9or10) return;
 
-              sheetMatches.push({
-                id: cols[0] || "SH-" + (i + 1),
-                pageKey: pKey,
-                date: rawDate,
-                time: cols[5] || "08:30 AM",
-                score: cols[7] || "",
-                ar: { 
-                  tournament: rawTournament, 
-                  teamA: rawTeamA, 
-                  teamB: rawTeamB, 
-                  location: rawLocation, 
-                  notes: rawNotes 
-                },
-                en: { 
-                  tournament: translateText(rawTournament), 
-                  teamA: translateText(rawTeamA), 
-                  teamB: translateText(rawTeamB), 
-                  location: translateText(rawLocation), 
-                  notes: rawNotes 
-                }
-              });
-            }
+            const pKey = detectPageKey(rawTournament, rawId);
+
+            sheetMatches.push({
+              id: rawId,
+              pageKey: pKey,
+              date: rawDate,
+              time: rawTime,
+              score: rawScore,
+              status: rawStatus,
+              ar: {
+                tournament: rawTournament,
+                teamA: rawTeamA,
+                teamB: rawTeamB,
+                location: rawLocation,
+                notes: rawNotes
+              },
+              en: {
+                tournament: translateText(rawTournament),
+                teamA: translateText(rawTeamA),
+                teamB: translateText(rawTeamB),
+                location: translateText(rawLocation),
+                notes: translateText(rawNotes)
+              }
+            });
           });
 
           if (sheetMatches.length > 0) {
             sheetMatches.forEach(sm => {
               const matchIdx = activeRoster.findIndex(r => r.id === sm.id);
               if (matchIdx > -1) {
-                if (sm.score) activeRoster[matchIdx].score = sm.score;
+                activeRoster[matchIdx] = { ...activeRoster[matchIdx], ...sm };
               } else {
                 activeRoster.push(sm);
               }
@@ -1407,26 +1520,22 @@
 
     async function syncMediaData() {
       try {
-        const res = await fetch(MEDIA_CSV_URL);
+        const res = await fetch(`${MEDIA_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
         const text = await res.text();
-        const rows = text.trim().split("\n").slice(1);
+        const parsedRows = parseCSV(text);
+        const rows = parsedRows.slice(1);
 
         const loadedGallery = [];
 
-        rows.forEach(row => {
-          const cols = row.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
-          const title = cols[1] || "تغطية مصورة للفعاليات";
-          const mediaType = cols[3] || "Photograph";
-          const rawLink = cols[5] || "";
-          const tournament = cols[8] || "فعالية رياضية مدرسية";
-          const status = cols[11] || "";
+        rows.forEach(cols => {
+          const title = (cols[1] || "تغطية مصورة للفعاليات").trim();
+          const mediaType = (cols[3] || "Photograph").trim();
+          const rawLink = (cols[5] || "").trim();
+          const tournament = (cols[8] || "فعالية رياضية مدرسية").trim();
+          const status = (cols[11] || "").trim();
 
           if (rawLink && status.toLowerCase().includes("approved")) {
-            let pKey = "home";
-            if (tournament.includes("قدم") || tournament.includes("ناصر")) pKey = "football";
-            else if (tournament.includes("سلة") || tournament.includes("خالد")) pKey = "basketball";
-            else if (tournament.includes("إلكترونية")) pKey = "esports";
-            else if (tournament.includes("طالب") || tournament.includes("متميز")) pKey = "excellence";
+            const pKey = detectPageKey(tournament);
 
             loadedGallery.push({
               pageKey: pKey,
@@ -1527,7 +1636,8 @@
             const lang = currentLang;
             const gamesSummary = matches.map((m, idx) => {
               const d = m[lang] || m.ar;
-              return `${idx + 1}. [${d.tournament}] ${d.teamA} V/S ${d.teamB} (${m.time}) @ ${d.location}`;
+              const scoreText = m.score ? ` [${m.score}]` : "";
+              return `${idx + 1}. (${d.tournament}) ${d.teamA} V/S ${d.teamB}${scoreText} — ${m.time} @ ${d.location}`;
             }).join("\n\n");
 
             showModal({
@@ -1598,7 +1708,8 @@
       const finished = [];
 
       list.forEach(game => {
-        if ((game.score && game.score.trim() !== "") || (game.date && game.date < today)) {
+        const isCompletedStatus = (game.status || "").toLowerCase() === "completed";
+        if ((game.score && game.score.trim() !== "") || isCompletedStatus || (game.date && game.date < today)) {
           finished.push(game);
         } else {
           upcoming.push(game);
@@ -1772,7 +1883,6 @@
       document.getElementById("brandTitle").innerText = dict.brandTitle;
       document.getElementById("brandSubtitle").innerText = dict.brandSubtitle;
 
-      // Update both desktop & mobile action buttons
       document.querySelectorAll(".uploadBtnText").forEach(el => el.innerText = dict.uploadBtnText);
       document.querySelectorAll(".langToggleBtn").forEach(el => el.innerText = lang === "ar" ? "English" : "العربية");
 
@@ -1839,7 +1949,6 @@
         switchTournamentPage("home");
       });
 
-      // Synchronize language toggle listeners across desktop and mobile button sets
       document.querySelectorAll(".langToggleBtn").forEach(btn => {
         btn.addEventListener("click", () => {
           setLanguage(currentLang === "ar" ? "en" : "ar");
