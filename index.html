@@ -802,7 +802,7 @@
 </head>
 <body>
 
-  <!-- Top Navigation Header (Uncut desktop view, clean mobile title) -->
+  <!-- Top Navigation Header -->
   <header class="top-bar">
     <div class="brand-container">
       <img src="logo.png" alt="وزارة التربية والتعليم" class="brand-logo" onerror="this.style.display='none';" />
@@ -812,7 +812,7 @@
       </div>
     </div>
     
-    <!-- Desktop action buttons: aligned on the other side on PC -->
+    <!-- Desktop action buttons -->
     <div class="header-actions desktop-actions">
       <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
         &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
@@ -835,7 +835,7 @@
     <button class="carousel-nav-btn" id="scrollNextBtn" title="Next">&#8249;</button>
   </nav>
 
-  <!-- Mobile Action Bar: Located right above the calendar & under tournament names -->
+  <!-- Mobile Action Bar -->
   <div class="mobile-actions-bar">
     <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
       &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
@@ -948,13 +948,17 @@
       { year: 2027, month: 5, ar: "مايو 2027", en: "May 2027" }
     ];
 
-    // Automatically open on the current month & year (fallback to closest month in catalog)
-    const nowInit = new Date();
-    const initYear = nowInit.getFullYear();
-    const initMonth = nowInit.getMonth() + 1;
-    const matchedCatalogEntry = monthsCatalog.find(m => m.year === initYear && m.month === initMonth);
-    let selectedYear = matchedCatalogEntry ? matchedCatalogEntry.year : 2026;
-    let selectedMonth = matchedCatalogEntry ? matchedCatalogEntry.month : 12;
+    function getCurrentCatalogMonth() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const found = monthsCatalog.find(item => item.year === y && item.month === m);
+      return found ? { year: found.year, month: found.month } : { year: 2026, month: 12 };
+    }
+
+    const initialPeriod = getCurrentCatalogMonth();
+    let selectedYear = initialPeriod.year;
+    let selectedMonth = initialPeriod.month;
 
     const bilingualDictionary = {
       "مدرسة مدينة عيسى الثانوية للبنين": "Isa Town Secondary Boys School",
@@ -1297,6 +1301,70 @@
     let activeRoster = [...baseVerifiedMatches];
     let mediaGallery = [];
 
+    // Safe CSV parser that respects commas inside quoted cells
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    // Normalizes YYYY-MM-DD, DD/MM/YYYY, or MM/DD/YYYY into YYYY-MM-DD
+    function normalizeDateStr(dateStr) {
+      if (!dateStr) return "";
+      const clean = dateStr.trim();
+      if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(clean)) {
+        const [y, m, d] = clean.split("-").map(Number);
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+      if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(clean)) {
+        const parts = clean.split(/[\/\-]/).map(Number);
+        let day, month, year = parts[2];
+        if (parts[0] > 12) {
+          day = parts[0];
+          month = parts[1];
+        } else {
+          // Support both DD/MM/YYYY (common in Bahrain) and MM/DD/YYYY
+          if (parts[1] > 12) {
+            month = parts[0];
+            day = parts[1];
+          } else {
+            month = parts[0];
+            day = parts[1];
+          }
+        }
+        return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      }
+      return clean;
+    }
+
+    function parseMatchTimestamp(dateStr) {
+      const normalized = normalizeDateStr(dateStr);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
+        const [y, m, d] = normalized.split("-").map(Number);
+        return new Date(y, m - 1, d).getTime();
+      }
+      const parsed = Date.parse(normalized);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
     function getDriveId(url) {
       if (!url) return null;
       const cleanUrl = url.split(",")[0].trim();
@@ -1340,22 +1408,25 @@
 
     async function syncGoogleSheetData() {
       try {
-        const res = await fetch(MATCHES_CSV_URL);
+        const res = await fetch(MATCHES_CSV_URL + "&t=" + Date.now());
         const text = await res.text();
-        const rows = text.trim().split("\n").slice(1);
+        const rows = text.trim().split(/\r?\n/).slice(1);
 
         if (rows.length > 0) {
-          const sheetMatches = [];
           rows.forEach((row, i) => {
-            const cols = row.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
+            if (!row.trim()) return;
+            const cols = parseCsvLine(row);
             if (cols[2] && cols[3]) {
-              const rawDate = cols[4] || "2026-11-15";
+              const rawId = (cols[0] || "").trim();
+              const rawDate = normalizeDateStr(cols[4] || "2026-11-15");
               const rawTeamA = cols[2];
               const rawTeamB = cols[3];
               const rawTournament = cols[1] || "بطولة مدرسية";
+              const rawTime = cols[5] || "08:30 AM";
+              const rawLocation = cols[6] || "صالة وزارة التربية والتعليم";
+              const rawScore = (cols[7] || "").trim();
               const rawNotes = cols[9] || "";
 
-              // Remove girls matches on Nov 9 and 10 per instructions
               const isGirlsNov9or10 = (rawDate === "2026-11-09" || rawDate === "2026-11-10") &&
                                       (rawTeamA.includes("بنات") || rawTeamB.includes("بنات") || rawNotes.includes("بنات") || rawNotes.includes("فتيات"));
               if (isGirlsNov9or10) return;
@@ -1366,14 +1437,12 @@
               else if (rawTournament.includes("إلكترونية") || rawTournament.toLowerCase().includes("esport")) pKey = "esports";
               else if (rawTournament.includes("طالب") || rawTournament.includes("متميز") || rawTournament.toLowerCase().includes("award")) pKey = "excellence";
 
-              const rawLocation = cols[6] || "صالة وزارة التربية والتعليم";
-
-              sheetMatches.push({
-                id: cols[0] || "SH-" + (i + 1),
+              const sheetObj = {
+                id: rawId || "SH-" + (i + 1),
                 pageKey: pKey,
                 date: rawDate,
-                time: cols[5] || "08:30 AM",
-                score: cols[7] || "",
+                time: rawTime,
+                score: rawScore,
                 ar: { 
                   tournament: rawTournament, 
                   teamA: rawTeamA, 
@@ -1386,22 +1455,38 @@
                   teamA: translateText(rawTeamA), 
                   teamB: translateText(rawTeamB), 
                   location: translateText(rawLocation), 
-                  notes: rawNotes 
+                  notes: translateText(rawNotes) 
                 }
-              });
+              };
+
+              // Match by ID OR by identical Date + Teams so sheet updates never create duplicates
+              const matchIdx = activeRoster.findIndex(r =>
+                (rawId && r.id.toLowerCase() === rawId.toLowerCase()) ||
+                (r.date === rawDate && r.ar.teamA === rawTeamA && r.ar.teamB === rawTeamB)
+              );
+
+              if (matchIdx > -1) {
+                activeRoster[matchIdx] = {
+                  ...activeRoster[matchIdx],
+                  date: sheetObj.date,
+                  time: sheetObj.time || activeRoster[matchIdx].time,
+                  score: sheetObj.score !== "" ? sheetObj.score : activeRoster[matchIdx].score,
+                  ar: {
+                    ...activeRoster[matchIdx].ar,
+                    location: rawLocation || activeRoster[matchIdx].ar.location,
+                    notes: rawNotes || activeRoster[matchIdx].ar.notes
+                  },
+                  en: {
+                    ...activeRoster[matchIdx].en,
+                    location: translateText(rawLocation) || activeRoster[matchIdx].en.location,
+                    notes: translateText(rawNotes) || activeRoster[matchIdx].en.notes
+                  }
+                };
+              } else {
+                activeRoster.push(sheetObj);
+              }
             }
           });
-
-          if (sheetMatches.length > 0) {
-            sheetMatches.forEach(sm => {
-              const matchIdx = activeRoster.findIndex(r => r.id === sm.id);
-              if (matchIdx > -1) {
-                if (sm.score) activeRoster[matchIdx].score = sm.score;
-              } else {
-                activeRoster.push(sm);
-              }
-            });
-          }
         }
       } catch (err) {
         console.warn("Using offline verified tournament schedule:", err);
@@ -1413,14 +1498,15 @@
 
     async function syncMediaData() {
       try {
-        const res = await fetch(MEDIA_CSV_URL);
+        const res = await fetch(MEDIA_CSV_URL + "&t=" + Date.now());
         const text = await res.text();
-        const rows = text.trim().split("\n").slice(1);
+        const rows = text.trim().split(/\r?\n/).slice(1);
 
         const loadedGallery = [];
 
         rows.forEach(row => {
-          const cols = row.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
+          if (!row.trim()) return;
+          const cols = parseCsvLine(row);
           const title = cols[1] || "تغطية مصورة للفعاليات";
           const mediaType = cols[3] || "Photograph";
           const rawLink = cols[5] || "";
@@ -1475,6 +1561,12 @@
           renderCalendarGrid();
         });
       });
+
+      // Scroll the month selector so the active month pill is clearly visible
+      const activePill = container.querySelector(".month-pill.active");
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     }
 
     function renderCalendarGrid() {
@@ -1590,7 +1682,8 @@
     }
 
     function distributeMatches(filterPage = "home") {
-      const today = new Date().toISOString().split("T")[0];
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       const upcomingGrid = document.getElementById("upcoming-matches-grid");
       const finishedGrid = document.getElementById("finished-matches-grid");
       const dict = i18n[currentLang];
@@ -1604,16 +1697,19 @@
       const finished = [];
 
       list.forEach(game => {
-        if ((game.score && game.score.trim() !== "") || (game.date && game.date < today)) {
+        const gameTime = parseMatchTimestamp(game.date);
+        const hasScore = game.score && game.score.trim() !== "";
+        if (hasScore || (gameTime > 0 && gameTime < todayMidnight)) {
           finished.push(game);
         } else {
           upcoming.push(game);
         }
       });
 
-      // Sort upcoming matches ascending (soonest first) and finished matches descending (closest to today first)
-      upcoming.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-      finished.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      // Soonest upcoming first
+      upcoming.sort((a, b) => parseMatchTimestamp(a.date) - parseMatchTimestamp(b.date));
+      // Most recently completed (closest to today) first
+      finished.sort((a, b) => parseMatchTimestamp(b.date) - parseMatchTimestamp(a.date));
 
       upcomingGrid.innerHTML = upcoming.length === 0
         ? `<div class="empty-note">${dict.noUpcoming}</div>`
@@ -1637,11 +1733,12 @@
         return;
       }
 
-      gallery.innerHTML = items.map((item, idx) => {
+      gallery.innerHTML = items.map((item) => {
+        const originalIdx = mediaGallery.indexOf(item);
         const itemData = item[currentLang] || item.ar;
         const isVideo = item.mediaType === "video";
         return `
-          <div class="media-card" onclick="openPhotoModal(${idx})">
+          <div class="media-card" onclick="openPhotoModal(${originalIdx})">
             <span class="media-badge-icon">${isVideo ? (currentLang === 'ar' ? '▶ فيديو' : '▶ Video') : (currentLang === 'ar' ? '📷 صورة' : '📷 Photo')}</span>
             <img src="${item.imgUrl}" alt="${itemData.title}" class="media-thumb" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80';" />
             <div class="media-caption-area">
@@ -1662,7 +1759,7 @@
         title: data.title,
         tournament: data.tournament,
         teams: currentLang === "ar" ? "معرض صور وفيديوهات الأنشطة الرياضية" : "Physical Education Sports Media Gallery",
-        date: "2026-11",
+        date: "2026-12",
         time: "",
         venue: currentLang === "ar" ? "وزارة التربية والتعليم - مملكة البحرين" : "Ministry of Education - Bahrain",
         score: item.mediaType === "video" ? (currentLang === "ar" ? "تسجيل مرئي" : "Video Recording") : (currentLang === "ar" ? "صورة توثيقية" : "Official Photo"),
@@ -1744,6 +1841,14 @@
         btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
       });
 
+      if (pageKey === "home") {
+        const currentPeriod = getCurrentCatalogMonth();
+        selectedYear = currentPeriod.year;
+        selectedMonth = currentPeriod.month;
+        renderMonthSelector();
+        renderCalendarGrid();
+      }
+
       document.getElementById("calendarSection").style.display = pageInfo.showCalendar ? "block" : "none";
       document.getElementById("tournamentAboutTitle").innerText = infoText.title;
       document.getElementById("tournamentAboutDesc").innerText = infoText.desc;
@@ -1782,7 +1887,6 @@
       document.getElementById("brandTitle").innerText = dict.brandTitle;
       document.getElementById("brandSubtitle").innerText = dict.brandSubtitle;
 
-      // Update both desktop & mobile action buttons
       document.querySelectorAll(".uploadBtnText").forEach(el => el.innerText = dict.uploadBtnText);
       document.querySelectorAll(".langToggleBtn").forEach(el => el.innerText = lang === "ar" ? "English" : "العربية");
 
@@ -1849,7 +1953,6 @@
         switchTournamentPage("home");
       });
 
-      // Synchronize language toggle listeners across desktop and mobile button sets
       document.querySelectorAll(".langToggleBtn").forEach(btn => {
         btn.addEventListener("click", () => {
           setLanguage(currentLang === "ar" ? "en" : "ar");
