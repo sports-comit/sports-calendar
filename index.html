@@ -1184,7 +1184,7 @@
           desc: "The Khalid bin Hamad Secondary Schools Basketball Championship embodies an ambitious vision where school sports transcend mere competition. It fosters leadership, teamwork, and discipline while developing athletic skills and scouting promising national talent to enrich Bahraini clubs and national teams with distinguished sporting competencies." 
         },
         showCalendar: false,
-        showGallery: false
+        showGallery: true
       },
       esports: {
         ar: { 
@@ -1208,7 +1208,7 @@
           desc: "This award honors students who demonstrate excellence in the intellectual and cultural dimensions of athletics by showcasing their knowledge of sports rules, sports history, and athletic concepts—complementing physical skill and performance. It is dedicated to secondary school students across boys' and girls' divisions." 
         },
         showCalendar: false,
-        showGallery: false
+        showGallery: true
       },
       media: {
         ar: { 
@@ -1301,7 +1301,6 @@
     let activeRoster = [...baseVerifiedMatches];
     let mediaGallery = [];
 
-    // Safe CSV parser that respects commas inside quoted cells
     function parseCsvLine(line) {
       const result = [];
       let current = "";
@@ -1326,7 +1325,6 @@
       return result;
     }
 
-    // Normalizes YYYY-MM-DD, DD/MM/YYYY, or MM/DD/YYYY into YYYY-MM-DD
     function normalizeDateStr(dateStr) {
       if (!dateStr) return "";
       const clean = dateStr.trim();
@@ -1341,7 +1339,6 @@
           day = parts[0];
           month = parts[1];
         } else {
-          // Support both DD/MM/YYYY (common in Bahrain) and MM/DD/YYYY
           if (parts[1] > 12) {
             month = parts[0];
             day = parts[1];
@@ -1459,7 +1456,6 @@
                 }
               };
 
-              // Match by ID OR by identical Date + Teams so sheet updates never create duplicates
               const matchIdx = activeRoster.findIndex(r =>
                 (rawId && r.id.toLowerCase() === rawId.toLowerCase()) ||
                 (r.date === rawDate && r.ar.teamA === rawTeamA && r.ar.teamB === rawTeamB)
@@ -1534,7 +1530,7 @@
 
         if (loadedGallery.length > 0) {
           mediaGallery = loadedGallery;
-          renderGallery(currentPage === "home" ? null : currentPage);
+          renderGallery(currentPage === "home" || currentPage === "media" ? null : currentPage);
         }
       } catch (e) {
         console.warn("Could not sync media responses:", e);
@@ -1562,7 +1558,6 @@
         });
       });
 
-      // Scroll the month selector so the active month pill is clearly visible
       const activePill = container.querySelector(".month-pill.active");
       if (activePill) {
         activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
@@ -1706,9 +1701,7 @@
         }
       });
 
-      // Soonest upcoming first
       upcoming.sort((a, b) => parseMatchTimestamp(a.date) - parseMatchTimestamp(b.date));
-      // Most recently completed (closest to today) first
       finished.sort((a, b) => parseMatchTimestamp(b.date) - parseMatchTimestamp(a.date));
 
       upcomingGrid.innerHTML = upcoming.length === 0
