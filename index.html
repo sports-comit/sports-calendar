@@ -419,8 +419,8 @@
   <script>
     // ====== CONFIGURATION ======
     const TODAY = new Date('2026-12-29T00:00:00');
-    const MATCHES_CSV_URL = ""; // Link to your published Google Sheet Matches CSV (if used)
-    const MEDIA_CSV_URL = "";   // Link to your published Google Sheet Media CSV
+    const MATCHES_CSV_URL = "";
+    const MEDIA_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQzaz5nQ6lBjDYfXFICtoT8WKEepIbQJg6a1W9SRwq8dV3rltw97NVLVx-nzvxz3GY737Uuzv7loLOV/pub?gid=1583810314&single=true&output=csv";
 
     // ====== SPELL-CHECKED SPORTS ACTIVITIES EVENTS (Shared by both Sports Activities & Student Teams) ======
     const SPORTS_ACTIVITIES_EVENTS = [
@@ -504,7 +504,7 @@
       "sec-teams": {
         title: "قسم المنتخبات الطلابية والمسابقات الرياضية",
         about: "يختص قسم المنتخبات الطلابية بوزارة التربية والتعليم باكتشاف الطلبة الموهوبين رياضياً وصقل مهاراتهم عبر مراكز التدريب الصباحية، وتجهيزهم لتمثيل مملكة البحرين في المحافل الإقليمية والدولية. وإلى جانب إدارة روزنامة البطولات والمسابقات المدرسية المحلية على مدار العام الدراسي، يعمل القسم بالتنسيق المستمر مع اللجنة الأولمبية البحرينية والاتحادات الرياضية الوطنية لتنظيم المعسكرات التدريبية وتفريغ الطلبة واعتماد الكوادر الفنية والتحكيمية.",
-        events: [...SPORTS_ACTIVITIES_EVENTS] // Automatically shares all games from قسم الأنشطة الرياضية
+        events: [...SPORTS_ACTIVITIES_EVENTS]
       },
       "sec-support": {
         title: "قسم الدعم والتطوير الرياضي",
@@ -565,35 +565,34 @@
       return url;
     }
 
-    // Load photos from MEDIA_CSV_URL so the gallery displays real uploads
+    // Load photos from your live Google Sheet (MEDIA_CSV_URL)
     async function loadMediaPhotos() {
       const gallery = document.getElementById('home-photo-gallery');
       if (!MEDIA_CSV_URL) {
-        gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور معتمدة للعرض حالياً.</div>`;
+        gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور للعرض حالياً.</div>`;
         return;
       }
       try {
         const res = await fetch(MEDIA_CSV_URL);
         const text = await res.text();
         const rows = text.split(/\r?\n/).filter(r => r.trim()).slice(1);
-        const approved = [];
+        const photos = [];
         rows.forEach((row) => {
           const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
           const rawUrl = cols.find(c => c.includes("http")) || "";
           if (!rawUrl) return;
+          const lowerRow = cols.join(" ").toLowerCase();
+          if (lowerRow.includes("rejected") || lowerRow.includes("مرفوض")) return;
           const imgUrl = toDirectDriveImgUrl(rawUrl);
           const title = cols[1] || "صورة من الفعالية";
           const section = cols[2] || "إدارة التربية الرياضية";
-          const status = cols.join(" ").toLowerCase();
-          if (status.includes("approved") || status.includes("معتمد")) {
-            approved.push({ title, section, url: imgUrl });
-          }
+          photos.push({ title, section, url: imgUrl });
         });
-        if (!approved.length) {
-          gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور معتمدة للعرض حالياً.</div>`;
+        if (!photos.length) {
+          gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور للعرض حالياً.</div>`;
           return;
         }
-        gallery.innerHTML = approved.map(p => `
+        gallery.innerHTML = photos.map(p => `
           <div class="photo-card">
             <img src="${p.url}" alt="${p.title}" loading="lazy" />
             <div class="photo-card-body">
@@ -603,11 +602,11 @@
           </div>
         `).join('');
       } catch (e) {
-        gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور معتمدة للعرض حالياً.</div>`;
+        gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور للعرض حالياً.</div>`;
       }
     }
 
-    // Load original site's games into "قسم المنتخبات الطلابية والمسابقات الرياضية"
+    // Load original site's games into "قسم المنتخبات الطلابية والمسابقات الرياضية" if configured
     async function loadOriginalTeamMatches() {
       if (!MATCHES_CSV_URL) return;
       try {
