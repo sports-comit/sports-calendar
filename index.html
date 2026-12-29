@@ -255,11 +255,14 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
       width: fit-content;
+      max-width: 100%;
     }
 
     .badge-orange { background: rgba(219, 82, 39, 0.2); color: #ff9c7d; border: 1px solid rgba(219, 82, 39, 0.5); }
@@ -715,7 +718,6 @@
           if (lowerRow.includes("rejected") || lowerRow.includes("مرفوض")) return;
           photos.push({
             title: cols[1] || "صورة من الفعالية",
-            section: cols[2] || "إدارة التربية الرياضية",
             url: toDirectDriveImgUrl(rawUrl)
           });
         });
@@ -728,7 +730,6 @@
             <img src="${p.url}" alt="${p.title}" loading="lazy" />
             <div class="photo-card-body">
               <strong>${p.title}</strong>
-              <div style="color:var(--text-muted); font-size:0.78rem; margin-top:4px;">${p.section}</div>
             </div>
           </div>
         `).join('');
