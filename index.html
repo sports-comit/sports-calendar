@@ -2,1961 +2,936 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>الفعاليات والبرامج الرياضية - قسم المنتخبات - وزارة التربية والتعليم</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة التربية الرياضية - المنتخبات | وزارة التربية والتعليم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg-dark: #0a111a;
-      --card-bg: #111c2a;
-      --card-inner: #162436;
-      --sidebar-bg: #0e1724;
-      --border-dark: #1e2e42;
-      --border-subtle: #24364e;
-      --accent-orange: #f37021;
-      --accent-orange-hover: #d95e14;
-      --active-blue: #0f4880;
-      --text-white: #ffffff;
-      --text-gray: #9fb1c7;
-      --text-muted: #627791;
-      --tag-yellow: #f59e0b;
-      --tag-red: #ef4444;
-      --tag-blue: #3b82f6;
+      --moe-blue: #004c97;
+      --moe-blue-dark: #00356b;
+      --moe-blue-light: #e8f1fa;
+      --moe-accent: #0077c8;
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --text-main: #1a2433;
+      --text-muted: #5b6b80;
+      --border: #d9e2ec;
+      --success: #1b8a5a;
+      --danger: #c62828;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(0, 53, 107, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-variant-numeric: lining-nums;
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
-    html, body {
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      background-color: var(--bg-dark);
-      color: var(--text-white);
+    body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
-      line-height: 1.5;
-      padding: 10px;
-      -webkit-tap-highlight-color: transparent;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
     }
 
-    @media (min-width: 768px) {
-      body {
-        padding: 20px;
-      }
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--moe-blue-dark) 0%, var(--moe-blue) 60%, var(--moe-accent) 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(0, 53, 107, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    /* Top Bar Header */
-    header.top-bar {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto 12px auto;
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-      gap: 12px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand-container {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
-      width: 100%;
+      gap: 14px;
     }
 
     .brand-logo {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 768px) {
-      .brand-container {
-        width: auto;
-        gap: 14px;
-      }
-      .brand-logo {
-        height: 56px;
-      }
-    }
-
-    .brand-group {
-      text-align: right;
-      min-width: 0;
-      flex-grow: 1;
-    }
-    html[dir="ltr"] .brand-group {
-      text-align: left;
-    }
-
-    .brand-group h1 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text-white);
-      white-space: normal;
-      line-height: 1.35;
-    }
-    @media (min-width: 600px) {
-      .brand-group h1 { 
-        font-size: 1.25rem; 
-        white-space: nowrap;
-      }
-    }
-
-    .brand-group p {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Desktop Actions: Visible on PC only */
-    .header-actions.desktop-actions {
-      display: none;
-      gap: 8px;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    @media (min-width: 768px) {
-      .header-actions.desktop-actions {
-        display: flex;
-      }
-    }
-
-    /* Mobile Actions Bar: Placed right under tournaments bar and above calendar */
-    .mobile-actions-bar {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto 12px auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    @media (min-width: 768px) {
-      .mobile-actions-bar {
-        display: none !important;
-      }
-    }
-
-    .btn-lang {
-      background: #142132;
-      border: 1px solid var(--border-dark);
-      color: var(--text-gray);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .btn-lang:hover {
-      border-color: var(--accent-orange);
-      color: var(--text-white);
-    }
-
-    .btn-upload {
-      background-color: var(--accent-orange);
-      color: #fff;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-    .btn-upload:hover {
-      background-color: var(--accent-orange-hover);
-    }
-
-    /* Tournaments Top Switcher */
-    .top-tournaments-bar {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto 12px auto;
-      background: var(--sidebar-bg);
-      border: 1px solid var(--border-dark);
-      border-radius: 12px;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow: hidden;
-    }
-
-    .carousel-nav-btn {
-      background: var(--card-inner);
-      border: 1px solid var(--border-dark);
-      color: var(--text-white);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 1.2rem;
-      line-height: 1;
-      flex-shrink: 0;
-      user-select: none;
-    }
-    .carousel-nav-btn:hover, .carousel-nav-btn:active {
-      background: var(--active-blue);
-      border-color: var(--active-blue);
-    }
-
-    .tournaments-track {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      flex-grow: 1;
-      min-width: 0;
-      padding: 2px 0;
-    }
-    .tournaments-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tournament-pill-btn {
-      background: var(--card-inner);
-      border: 1px solid var(--border-dark);
-      color: var(--text-gray);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-      font-family: inherit;
-    }
-    .tournament-pill-btn.active {
-      background: var(--active-blue) !important;
-      border-color: var(--active-blue) !important;
-      color: #fff !important;
-      font-weight: 700;
-    }
-
-    /* Layout Grid */
-    .dashboard-layout {
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 1024px) {
-      .dashboard-layout {
-        grid-template-columns: 1fr 280px;
-      }
-    }
-
-    .main-content-col {
-      width: 100%;
-      min-width: 0;
-    }
-
-    .dashboard-card {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--border-dark);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .card-title-row h2 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-white);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .card-title-row .hint-text {
-      font-size: 0.72rem;
-      color: var(--accent-orange);
-    }
-
-    .calendar-month-selector {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      min-width: 0;
-    }
-    .calendar-month-selector::-webkit-scrollbar {
-      display: none;
-    }
-
-    .month-pill {
-      background: #142132;
-      color: var(--text-gray);
-      padding: 5px 12px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      white-space: nowrap;
-      cursor: pointer;
-      border: 1px solid transparent;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-    .month-pill:hover {
-      border-color: var(--accent-orange);
-      color: #fff;
-    }
-    .month-pill.active {
-      background: var(--accent-orange) !important;
-      color: #fff !important;
-      font-weight: 700;
-    }
-
-    .calendar-scroll-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border-dark);
-      border-radius: 8px;
-    }
-
-    .calendar-table {
-      width: 100%;
-      min-width: 520px;
-      border-collapse: collapse;
-      text-align: center;
-      table-layout: fixed;
-    }
-    .calendar-table th {
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 6px 2px;
-      border-bottom: 1px solid var(--border-dark);
-      background: #0d1624;
-    }
-    .calendar-table td {
-      border: 1px solid var(--border-dark);
-      min-height: 72px;
-      height: 76px;
-      vertical-align: top;
-      padding: 3px;
-      background: rgba(17, 28, 42, 0.4);
-    }
-    .calendar-table td.has-event {
-      cursor: pointer;
-      background: #122033;
-    }
-    .calendar-table td.has-event:hover {
-      background: #1a2c44;
-    }
-    .calendar-table .cell-date {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-align: right;
-      display: block;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    html[dir="ltr"] .calendar-table .cell-date {
-      text-align: left;
-    }
-    .calendar-table td.has-event .cell-date {
-      color: #ffffff;
-    }
-
-    .cell-stripes-container {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      overflow: hidden;
-      max-height: 52px;
-    }
-
-    .calendar-table .event-stripe {
-      font-size: 0.60rem;
-      padding: 2px 4px;
-      border-radius: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: block;
-      text-align: center;
-      font-weight: 600;
-      line-height: 1.25;
-    }
-
-    /* Sport Stripe Colors */
-    .stripe-football { background: #123d6a; color: #93c5fd; border-left: 2px solid #3b82f6; }
-    .stripe-basketball { background: #5c2b0c; color: #fdba74; border-left: 2px solid #f97316; }
-    .stripe-esports { background: #3d1b5a; color: #d8b4fe; border-left: 2px solid #a855f7; }
-    .stripe-excellence { background: #4d380c; color: #fde047; border-left: 2px solid #eab308; }
-    .stripe-general { background: #1a2d42; color: #cbd5e1; border-left: 2px solid #64748b; }
-
-    .about-tournament-box {
-      background: var(--card-inner);
-      border: 1px solid var(--border-subtle);
-      border-right: 4px solid var(--accent-orange);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    html[dir="ltr"] .about-tournament-box {
-      border-right: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-orange);
-    }
-
-    .about-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .about-tournament-box h3 {
-      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--accent-orange) !important;
+      font-size: 13px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.25);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
       letter-spacing: -0.2px;
     }
-    .btn-back-home {
-      background: #1a2c42;
-      border: 1px solid var(--border-dark);
-      color: #9fb1c7;
-      padding: 3px 10px;
-      border-radius: 14px;
-      font-size: 0.7rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
 
-    .about-tournament-box p {
+    .brand-title p {
       font-size: 0.85rem;
-      color: var(--text-gray);
-      line-height: 1.7;
+      opacity: 0.9;
     }
 
-    .matches-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 650px) {
-      .matches-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .match-item {
-      background: var(--card-inner);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-    .match-item:hover {
-      border-color: var(--accent-orange);
-    }
-
-    .match-teams-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-white);
+    .header-actions {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .vs-accent {
-      color: var(--accent-orange) !important;
-      font-weight: 900;
-      font-size: 0.85rem;
-      padding: 0 4px;
-    }
 
-    .match-meta-line {
-      display: flex;
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.76rem;
-      color: var(--text-gray);
-    }
-    .match-meta-line .meta-label {
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      min-width: 44px;
+      text-decoration: none;
     }
 
-    .match-score-footer {
+    .btn-light {
+      background: #fff;
+      color: var(--moe-blue-dark);
+    }
+    .btn-light:hover { background: var(--moe-blue-light); }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.7);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.15); }
+
+    .btn-primary {
+      background: var(--moe-blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--moe-blue-dark); }
+
+    .btn-past {
+      background: #0f3d6e;
+      color: #fff;
+      border: 1px solid #0b2d52;
+    }
+    .btn-past:hover { background: #165293; }
+
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Navigation Bar */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 90px;
+      z-index: 90;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      align-items: center;
+    }
+
+    .nav-tab {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      background: var(--moe-blue-light);
+      color: var(--moe-blue);
+    }
+
+    .nav-tab.active {
+      background: var(--moe-blue);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 4px;
-      padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.78rem;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--moe-blue-light);
     }
-    .score-badge {
-      background: #0f1c2d;
-      border: 1px solid var(--border-dark);
-      color: var(--accent-orange);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 700;
+
+    .card-header h2 {
+      font-size: 1.25rem;
+      color: var(--moe-blue-dark);
+      font-weight: 800;
     }
-    .score-badge.pending {
+
+    .about-box {
+      background: var(--moe-blue-light);
+      border-right: 4px solid var(--moe-blue);
+      padding: 18px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
       color: var(--text-muted);
+      background: #f9fbfd;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    /* Calendar Grid */
+    .calendar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day-name {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--moe-blue-dark);
+      padding: 8px 4px;
+      background: var(--moe-blue-light);
+      border-radius: 6px;
+    }
+
+    .cal-cell {
+      min-height: 92px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cal-cell.empty {
+      background: #f7f9fc;
       border-style: dashed;
     }
 
+    .cal-cell.today {
+      border: 2px solid var(--moe-accent);
+      background: #f0f8ff;
+    }
+
+    .cal-date-num {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .cal-event-pill {
+      font-size: 0.72rem;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: var(--moe-blue);
+      color: #fff;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cal-event-pill.scouts { background: #1b6ca8; }
+    .cal-event-pill.sports { background: #004c97; }
+
+    /* Tables */
+    .table-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--moe-blue-dark);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--moe-blue-light); color: var(--moe-blue-dark); }
+    .badge-green { background: #e6f4ea; color: var(--success); }
+    .badge-gray { background: #eef1f5; color: #4a5568; }
+
+    /* Photo Gallery */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
     }
-    @media (min-width: 500px) {
-      .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      }
-    }
-    .media-card {
-      background: var(--card-inner);
-      border: 1px solid var(--border-dark);
-      border-radius: 8px;
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.15s, border-color 0.15s;
+      background: #fff;
     }
-    .media-card:hover {
-      border-color: var(--accent-orange);
-      transform: translateY(-2px);
-    }
-    .media-thumb {
+
+    .photo-card img {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #090e15;
+      height: 180px;
       object-fit: cover;
       display: block;
     }
-    .media-badge-icon {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(10, 17, 26, 0.85);
-      border: 1px solid var(--border-dark);
-      color: var(--accent-orange);
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      pointer-events: none;
-    }
-    html[dir="ltr"] .media-badge-icon {
-      right: auto;
-      left: 6px;
-    }
-    .media-caption-area {
-      padding: 8px 10px;
-      background: #142132;
-    }
-    .media-custom-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-white);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .media-tournament-tag {
-      font-size: 0.68rem;
-      color: var(--accent-orange);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
 
-    .sidebar-block {
-      background: var(--sidebar-bg);
-      border: 1px solid var(--border-dark);
-      border-radius: 12px;
+    .photo-card-body {
       padding: 12px;
-    }
-    .sidebar-header {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .venue-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .venue-item {
-      font-size: 0.75rem;
-      color: var(--text-gray);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.85rem;
     }
 
-    .empty-note {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 12px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      border: 1px dashed var(--border-dark);
-      border-radius: 8px;
-    }
-
-    .modal-overlay {
+    /* Modals */
+    .modal-backdrop {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(4, 9, 15, 0.88);
+      inset: 0;
+      background: rgba(0, 32, 68, 0.58);
       backdrop-filter: blur(5px);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
-      padding: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      z-index: 1000;
+      padding: 20px;
     }
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-box {
-      background: #111c2a;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 600px;
       width: 100%;
-      max-width: 540px;
       max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
-    }
-    .modal-header {
-      background: #162436;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-dark);
-      flex-shrink: 0;
-    }
-    .modal-header h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding-left: 8px;
-    }
-    html[dir="ltr"] .modal-header h3 {
-      padding-left: 0;
-      padding-right: 8px;
-    }
-    .modal-close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-gray);
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .modal-scrollable {
       overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
 
-    .modal-media-wrapper {
-      width: 100%;
-      background: #060a10;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-dark);
-      margin-bottom: 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+    .modal h3 {
+      color: var(--moe-blue-dark);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
     }
-    .modal-media-wrapper img {
-      width: 100%;
-      max-height: 340px;
-      object-fit: contain;
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
       display: block;
-      background: #060a10;
-    }
-    .modal-media-wrapper iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      background: #000;
-      display: block;
-    }
-    .modal-open-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #142132;
-      border: 1px solid var(--border-dark);
-      color: var(--accent-orange);
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
       font-weight: 700;
-      margin-top: 4px;
-      transition: background 0.15s;
-    }
-    .modal-open-link:hover {
-      background: var(--card-inner);
-      border-color: var(--accent-orange);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
     }
 
-    .modal-row {
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .greeting-banner {
+      background: linear-gradient(90deg, #e8f4ff, #f3f9ff);
+      border: 1px solid #b8d8f8;
+      border-right: 4px solid var(--moe-blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: var(--moe-blue-dark);
+    }
+
+    .approval-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
       display: flex;
-      align-items: baseline;
-      gap: 6px;
-      font-size: 0.82rem;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    .m-label {
-      color: var(--text-muted);
-      min-width: 85px;
-      font-weight: 600;
-    }
-    .m-val {
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .m-desc {
-      color: var(--text-gray);
-      font-size: 0.8rem;
-      line-height: 1.5;
-      margin-top: 3px;
-      background: #0b1420;
-      padding: 6px 8px;
+
+    .approval-item img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
       border-radius: 6px;
-      border: 1px solid var(--border-dark);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    @media (max-width: 768px) {
+      .nav-bar { top: 0; position: relative; }
+      .cal-cell { min-height: 64px; }
+      .brand-title h1 { font-size: 1.05rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
-  <header class="top-bar">
-    <div class="brand-container">
-      <img src="logo.png" alt="وزارة التربية والتعليم" class="brand-logo" onerror="this.style.display='none';" />
-      <div class="brand-group">
-        <h1 id="brandTitle">الفعاليات والبرامج الرياضية - قسم المنتخبات</h1>
-        <p id="brandSubtitle">وزارة التربية والتعليم - مملكة البحرين</p>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span>MOE</span>
+        </div>
+        <div class="brand-title">
+          <h1>إدارة التربية الرياضية - المنتخبات</h1>
+          <p>وزارة التربية والتعليم - مملكة البحرين</p>
+        </div>
       </div>
-    </div>
-    
-    <!-- Desktop action buttons -->
-    <div class="header-actions desktop-actions">
-      <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
-        &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
-      </a>
-      <button class="btn-lang langToggleBtn">English</button>
+
+      <div class="header-actions">
+        <button class="btn btn-past" onclick="showView('past-games')">جميع الفعاليات السابقة</button>
+        <button class="btn btn-outline-light" onclick="openLoginModal()">تسجيل دخول رؤساء الأقسام</button>
+      </div>
     </div>
   </header>
 
-  <!-- Top Tournaments Carousel -->
-  <nav class="top-tournaments-bar" aria-label="Tournaments Bar">
-    <button class="carousel-nav-btn" id="scrollPrevBtn" title="Previous">&#8250;</button>
-    <div class="tournaments-track" id="tournamentsTrack">
-      <button class="tournament-pill-btn active" data-page="home" id="pillHome">🏠 الرئيسية والتقويم</button>
-      <button class="tournament-pill-btn" data-page="football" id="pillFootball">⚽ بطولة ناصر بن حمد للقدم</button>
-      <button class="tournament-pill-btn" data-page="basketball" id="pillBasketball">🏀 بطولة خالد بن حمد للسلة</button>
-      <button class="tournament-pill-btn" data-page="esports" id="pillEsports">🎮 بطولة الألعاب الإلكترونية</button>
-      <button class="tournament-pill-btn" data-page="excellence" id="pillExcellence">🏆 جائزة الطالب المتميز</button>
-      <button class="tournament-pill-btn" data-page="media" id="pillMedia">📷 معرض الوسائط الكامل</button>
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-view="home" onclick="showView('home')">الرئيسية (التقويم والصور)</button>
+      <button class="nav-tab" data-view="sec-sports-activities" onclick="showView('sec-sports-activities')">قسم الأنشطة الرياضية</button>
+      <button class="nav-tab" data-view="sec-scouts" onclick="showView('sec-scouts')">قسم الأنشطة الكشفية</button>
+      <button class="nav-tab" data-view="sec-facilities" onclick="showView('sec-facilities')">قسم التجهيزات والمرافق الرياضية</button>
+      <button class="nav-tab" data-view="sec-teams" onclick="showView('sec-teams')">قسم المنتخبات الطلابية الرياضية</button>
+      <button class="nav-tab" data-view="sec-events" onclick="showView('sec-events')">قسم الفعاليات والبرامج الرياضية</button>
     </div>
-    <button class="carousel-nav-btn" id="scrollNextBtn" title="Next">&#8249;</button>
   </nav>
 
-  <!-- Mobile Action Bar -->
-  <div class="mobile-actions-bar">
-    <a href="https://docs.google.com/forms/d/1lZHjiN_uzkPByu0bfIARRFyUx3oAFLdUne0uXE-tk6Q/viewform" target="_blank" class="btn-upload uploadBtn">
-      &#8593; <span class="uploadBtnText">رفع صور وفيديوهات</span>
-    </a>
-    <button class="btn-lang langToggleBtn">English</button>
-  </div>
+  <main class="container">
 
-  <div class="dashboard-layout">
-
-    <main class="main-content-col">
-
-      <section class="dashboard-card" id="calendarSection">
-        <div class="card-title-row">
-          <h2 id="calendarTitle">📅 التقويم السنوي الشامل 2026-2027</h2>
-          <span class="hint-text" id="calendarHint">اضغط على أي يوم لعرض المباريات</span>
+    <!-- HOME VIEW: Calendar (Upcoming) + Photos -->
+    <section id="view-home" class="view-section active">
+      <div class="card">
+        <div class="card-header">
+          <h2>التقويم الزمني للفعاليات والبطولات القادمة (جميع الأقسام)</h2>
+          <button class="btn btn-past" onclick="showView('past-games')">عرض الفعاليات السابقة</button>
         </div>
 
-        <div class="calendar-month-selector" id="monthSelector"></div>
+        <div class="calendar-controls">
+          <button class="btn btn-primary" onclick="changeMonth(-1)">الشهر السابق</button>
+          <h3 id="calendar-month-label" style="color: var(--moe-blue-dark);"></h3>
+          <button class="btn btn-primary" onclick="changeMonth(1)">الشهر التالي</button>
+        </div>
 
-        <div class="calendar-scroll-wrapper">
-          <table class="calendar-table">
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>معرض الصور (جميع الأقسام)</h2>
+          <button class="btn btn-past" onclick="showView('past-games')">عرض الفعاليات السابقة</button>
+        </div>
+        <div class="gallery-grid" id="home-photo-gallery">
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            لا توجد صور معتمدة للعرض حالياً. عند اعتماد الصور من قبل رؤساء الأقسام ستظهر هنا تلقائياً.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PAGES (Generated Dynamically) -->
+    <section id="view-section-detail" class="view-section"></section>
+
+    <!-- PAST GAMES VIEW (All Sections Combined) -->
+    <section id="view-past-games" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>جميع المباريات والفعاليات السابقة (كل الأقسام)</h2>
+          <button class="btn btn-primary" onclick="showView('home')">العودة للرئيسية</button>
+        </div>
+        <div class="table-scroll-container">
+          <table>
             <thead>
-              <tr id="calendarWeekDays"></tr>
+              <tr>
+                <th>القسم</th>
+                <th>البطولة / المسابقة / الفعالية</th>
+                <th>المرحلة</th>
+                <th>الملاعب</th>
+                <th>الفترة الزمنية</th>
+                <th>الفترة</th>
+              </tr>
             </thead>
-            <tbody id="calendarTableBody"></tbody>
+            <tbody id="past-games-tbody"></tbody>
           </table>
         </div>
-      </section>
-
-      <section class="about-tournament-box" id="aboutTournamentBox">
-        <div class="about-header-row">
-          <h3 id="tournamentAboutTitle">عن الفعاليات الرياضية العامة</h3>
-          <button class="btn-back-home" id="btnBackHome" style="display:none;">← العودة للرئيسية</button>
-        </div>
-        <p id="tournamentAboutDesc"></p>
-      </section>
-
-      <section class="dashboard-card" id="upcomingMatchesCard">
-        <div class="card-title-row">
-          <h2 id="upcomingMatchesHeading">⚡ الفعاليات والمباريات القادمة</h2>
-          <span class="hint-text" id="upcomingMatchesHint">اضغط لعرض التفاصيل</span>
-        </div>
-        <div class="matches-grid" id="upcoming-matches-grid"></div>
-      </section>
-
-      <section class="dashboard-card" id="finishedMatchesCard">
-        <div class="card-title-row">
-          <h2 id="finishedMatchesHeading">🏆 المباريات المنتهية والنتائج</h2>
-          <span class="hint-text" id="finishedMatchesHint">تُحدث دورياً</span>
-        </div>
-        <div class="matches-grid" id="finished-matches-grid"></div>
-      </section>
-
-      <section class="dashboard-card" id="gallerySection">
-        <div class="card-title-row">
-          <h2 id="galleryHeading">📸 أحدث الصور ومقتطفات الفعاليات</h2>
-          <span class="hint-text" id="galleryHint">اضغط لعرض الصورة أو تشغيل الفيديو</span>
-        </div>
-        <div class="gallery-grid" id="photo-gallery-grid"></div>
-      </section>
-
-    </main>
-
-    <aside class="sidebar-col">
-      <div class="sidebar-block">
-        <div class="sidebar-header" id="venuesTitle">المواقع والملاعب الرسمية</div>
-        <ul class="venue-list" id="venuesList"></ul>
       </div>
-    </aside>
+    </section>
 
-  </div>
+  </main>
 
-  <div id="detailsModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modalTitle">تفاصيل الحدث</h3>
-        <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+  <!-- Department Head Login & Photo Approval Modal -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>بوابة رؤساء الأقسام - اعتماد الصور</h3>
+        <button class="btn" onclick="closeLoginModal()" style="background:#eee;">إغلاق</button>
       </div>
-      <div class="modal-scrollable">
-        <div id="modalMediaContainer" class="modal-media-wrapper" style="display: none;"></div>
-        <div class="modal-row"><span class="m-label" id="lblTournament">البطولة / الفعالية:</span> <span id="modalTournament" class="m-val"></span></div>
-        <div class="modal-row"><span class="m-label" id="lblTeams">المواجهة / الفرق:</span> <span id="modalTeams" class="m-val"></span></div>
-        <div class="modal-row"><span class="m-label" id="lblDateTime">التاريخ والوقت:</span> <span id="modalDateTime" class="m-val"></span></div>
-        <div class="modal-row"><span class="m-label" id="lblVenue">الموقع / الصالة:</span> <span id="modalVenue" class="m-val"></span></div>
-        <div class="modal-row"><span class="m-label" id="lblScore">النتيجة:</span> <span id="modalScore" class="m-val"></span></div>
-        <div class="modal-row" style="flex-direction:column; gap:4px; margin-top:2px;">
-          <span class="m-label" id="lblNotes">ملاحظات إضافية:</span>
-          <div id="modalNotes" class="m-desc"></div>
+
+      <div id="login-form-area">
+        <p style="color: var(--text-muted); font-size:0.9rem; margin-bottom:14px;">
+          الرجاء إدخال البريد الإلكتروني الرسمي المعتمد لرئيس القسم للاطلاع على الصور المعلقة واعتمادها.
+        </p>
+        <div class="form-group">
+          <label for="head-email">البريد الإلكتروني الرسمي</label>
+          <input type="email" id="head-email" placeholder="example@moe.gov.bh" dir="ltr" />
         </div>
-        <a id="modalExternalLink" href="#" target="_blank" class="modal-open-link" style="display: none;">
-          ↗ <span id="modalExternalLinkText">عرض الملف بجودة عالية</span>
-        </a>
+        <div id="login-error" style="color: var(--danger); font-size:0.88rem; margin-bottom:10px; display:none;"></div>
+        <button class="btn btn-primary" onclick="loginDepartmentHead()" style="width:100%; justify-content:center;">دخول</button>
+      </div>
+
+      <div id="approval-dashboard" style="display:none;">
+        <div class="greeting-banner">
+          good luck and gods speed
+          <div id="logged-head-info" style="font-size:0.85rem; font-weight:600; color:#2b4c70; margin-top:4px;"></div>
+        </div>
+        <div id="pending-photos-list"></div>
+        <button class="btn" onclick="logoutDepartmentHead()" style="background:#eef1f5; margin-top:12px;">تسجيل خروج</button>
       </div>
     </div>
   </div>
 
   <script>
-    let currentLang = "ar";
-    let currentPage = "home";
+    // ====== CONFIGURATION ======
+    const TODAY = new Date('2026-12-29T00:00:00');
+    const APPS_SCRIPT_URL = ""; // Paste your deployed Google Apps Script Web App URL here
+    const MEDIA_CSV_URL = "";   // Paste your published Google Sheets Media CSV URL here
 
-    const monthsCatalog = [
-      { year: 2026, month: 9, ar: "سبتمبر 2026", en: "September 2026" },
-      { year: 2026, month: 10, ar: "أكتوبر 2026", en: "October 2026" },
-      { year: 2026, month: 11, ar: "نوفمبر 2026", en: "November 2026" },
-      { year: 2026, month: 12, ar: "ديسمبر 2026", en: "December 2026" },
-      { year: 2027, month: 1, ar: "يناير 2027", en: "January 2027" },
-      { year: 2027, month: 2, ar: "فبراير 2027", en: "February 2027" },
-      { year: 2027, month: 3, ar: "مارس 2027", en: "March 2027" },
-      { year: 2027, month: 4, ar: "أبريل 2027", en: "April 2027" },
-      { year: 2027, month: 5, ar: "مايو 2027", en: "May 2027" }
+    const DEPARTMENT_HEADS = [
+      { name: "Abeer Ebrahim Mohamed Othman", email: "abeer.ebrahim@moe.gov.bh" },
+      { name: "Latifa Abdulla Sharafuddin Algaoud", email: "mepslas@moe.gov.bh" },
+      { name: "Jassim Mohamed Ebrahim Almuqla", email: "jassim_M2@moe.gov.bh" },
+      { name: "HANAN JASIM ALI JASIM", email: "hananj2@moe.gov.bh" },
+      { name: "Mohamed Fadel Jassim Alhameedi", email: "mohammedf@moe.gov.bh" }
     ];
 
-    function getCurrentCatalogMonth() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const found = monthsCatalog.find(item => item.year === y && item.month === m);
-      return found ? { year: found.year, month: found.month } : { year: 2026, month: 12 };
-    }
-
-    const initialPeriod = getCurrentCatalogMonth();
-    let selectedYear = initialPeriod.year;
-    let selectedMonth = initialPeriod.month;
-
-    const bilingualDictionary = {
-      "مدرسة مدينة عيسى الثانوية للبنين": "Isa Town Secondary Boys School",
-      "مدرسة مدينة عيسى الثانوية": "Isa Town Secondary School",
-      "مركز ناصر العلمي والتقني": "Nasser Vocational Training Centre (NVTC)",
-      "مدرسة بيان البحرين": "Bahrain Bayan School",
-      "مدرسة الحكمة الدولية": "Al Hekma International School",
-      "مدرسة الشيخ عيسى بن علي الثانوية": "Shaikh Isa bin Ali Secondary School",
-      "مدرسة الشيخ عيسى بن علي": "Shaikh Isa bin Ali Secondary School",
-      "مدرسة الرفاع الشرقي الثانوية": "East Riffa Secondary School",
-      "مدرسة الرفاع الشرقي": "East Riffa Secondary School",
-      "مدرسة المعارف الحديثة": "Modern Knowledge Schools (MKS)",
-      "مدرسة الإبداع الخاصة": "Al Ibdaa Private School",
-      "مدرسة الابداع الخاصة": "Al Ibdaa Private School",
-      "مدرسة أحمد العمران الثانوية": "Ahmed Al Omran Secondary School",
-      "مدرسة أحمد العمران": "Ahmed Al Omran Secondary School",
-      "مدرسة النعيم الثانوية": "Al Naim Secondary School",
-      "مدرسة النور العالمية": "Al Noor International School",
-      "مدارس الفلاح الخاصة": "Al Falah Private Schools",
-      "مدرسة الجابرية الثانوية الصناعية": "Al Jabriya Technical Secondary School",
-      "مدرسة الهداية الخليفية الثانوية": "Al Hidaya Al Khalifia Secondary School",
-      "مدرسة الهداية الخليفية": "Al Hidaya Al Khalifia Secondary School",
-      "المدرسة البريطانية في البحرين": "British School of Bahrain (BSB)",
-      "مدرسة سانت كريستوفر": "St Christopher's School",
-      "مدرسة الشيخ عبد الله بن عيسى": "Shaikh Abdullah bin Isa Secondary School",
-      "مدرسة الشيخ عبدالله بن عيسى": "Shaikh Abdullah bin Isa Secondary School",
-      "مدرسة المحرق الثانوية": "Muharraq Secondary School",
-      "مدرسة التعاون الثانوية": "Al Taawon Secondary School",
-      "مدرسة الرفاع الغربي": "West Riffa Secondary School",
-      "مدرسة غازي القصيبي الثانوية للبنات": "Ghazi Al Gosaibi Secondary Girls School",
-      "مدرسة غازي القصيبي": "Ghazi Al Gosaibi Secondary Girls School",
-      "مدرسة خولة الثانوية": "Khawla Secondary Girls School",
-      "المرحلة الإعدادية - بنين": "Intermediate Boys Division",
-      "تصفيات المرحلة الإعدادية (بنين)": "Intermediate Boys Division",
-      "المرحلة الثانوية - بنات": "Secondary Girls Division",
-      "تصفيات المرحلة الثانوية (بنات)": "Secondary Girls Division",
-      "تصفيات المرحلة الثانوية (بنين)": "Secondary Boys Division",
-      "مدارس المرحلة الثانوية (بنين)": "Secondary Schools (Boys)",
-      "مدارس المرحلة الثانوية (بنات)": "Secondary Schools (Girls)",
-      "بطولة الجامعات": "Universities Championship",
-      "بطولة الجامعات للألعاب الإلكترونية": "Universities Esports Championship",
-      "منتخبات الجامعات": "University Teams",
-      "جامعات مملكة البحرين": "Bahrain Universities",
-      "تصفيات المدارس": "School Qualifiers",
-      "تصفيات تمهيدية": "Preliminary Qualifiers",
-      "مجموعات الفتيات": "Girls Group Fixtures",
-      "مباريات الدور ربع النهائي": "Quarter-Finals Matches",
-      "المتأهلون من المجموعات": "Group Stage Qualifiers",
-      "المباراة الختامية": "Championship Final",
-      "المباراة الختامية والتتويج": "Grand Finals & Awards Ceremony",
-      "التتويج والتكريم": "Podium & Awards",
-      "المتأهل للنهائي": "Finalists",
-      "سباق F1 للمدارس": "Schools F1 Race Challenge",
-      "سباق F1 والتتويج": "Schools F1 Race & Podium Ceremony",
-      "سباق F1 للمدارس والتتويج": "Schools F1 Race & Podium Ceremony",
-      "ثاني المجموعة الرابعة": "Runner-up Group 4",
-      "أول المجموعة الأولى": "Winner Group 1",
-      "ثاني المجموعة الثالثة": "Runner-up Group 3",
-      "أول المجموعة الثانية": "Winner Group 2",
-      "ثاني المجموعة الثانية": "Runner-up Group 2",
-      "أول المجموعة الثالثة": "Winner Group 3",
-      "ثاني المجموعة الأولى": "Runner-up Group 1",
-      "أول المجموعة الرابعة": "Winner Group 4",
-      "الخاسر من مباراة 29": "Loser Match 29",
-      "الخاسر من مباراة 30": "Loser Match 30",
-      "الفائز من مباراة 29": "Winner Match 29",
-      "الفائز من مباراة 30": "Winner Match 30",
-      "نادي مدينة عيسى": "Isa Town Sports Club",
-      "نادي الاتحاد الرياضي": "Al Ittihad Sports Club",
-      "استاد مدينة خليفة الرياضية": "Khalifa Sports City Stadium",
-      "صالة الاتحاد بالماحوز": "BBA Arena (Um Al Hassam)",
-      "صالة وزارة التربية (مدينة عيسى)": "Ministry of Education Hall (Isa Town)",
-      "صالة وزارة التربية والتعليم": "Ministry of Education Hall (Isa Town)",
-      "بطولة ناصر بن حمد للقدم": "Nasser bin Hamad Football Cup",
-      "بطولة ناصر بن حمد لكرة القدم": "Nasser bin Hamad Football Cup",
-      "دوري المجموعات لكرة السلة": "Khalid bin Hamad Basketball Cup",
-      "بطولة خالد بن حمد للسلة": "Khalid bin Hamad Basketball Cup",
-      "بطولة خالد بن حمد لكرة السلة": "Khalid bin Hamad Basketball Cup",
-      "بطولة الألعاب الإلكترونية": "MOE Esports Championship",
-      "جائزة الطالب المتميز": "Student Excellence Award",
-      "جائزة الطالب المتميز في المجال الثقافي والرياضي": "Student Excellence Award in Sports and Culture"
-    };
-
-    function translateText(text) {
-      if (!text) return "";
-      const trimmed = text.trim();
-      if (bilingualDictionary[trimmed]) {
-        return bilingualDictionary[trimmed];
-      }
-      for (const [arKey, enVal] of Object.entries(bilingualDictionary)) {
-        if (trimmed.includes(arKey)) {
-          return trimmed.replace(new RegExp(arKey, "g"), enVal);
-        }
-      }
-      return trimmed;
-    }
-
-    const i18n = {
-      ar: {
-        brandTitle: "الفعاليات والبرامج الرياضية - قسم المنتخبات",
-        brandSubtitle: "وزارة التربية والتعليم - مملكة البحرين",
-        uploadBtnText: "رفع صور وفيديوهات",
-        pillHome: "🏠 الرئيسية والتقويم",
-        pillFootball: "⚽ بطولة ناصر بن حمد للقدم",
-        pillBasketball: "🏀 بطولة خالد بن حمد للسلة",
-        pillEsports: "🎮 بطولة الألعاب الإلكترونية",
-        pillExcellence: "🏆 جائزة الطالب المتميز",
-        pillMedia: "📷 معرض الوسائط الكامل",
-        calendarTitle: "📅 التقويم السنوي الشامل 2026-2027",
-        calendarHint: "اضغط على أي يوم لعرض المباريات",
-        weekDays: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-        upcomingHeading: "⚡ الفعاليات والمباريات القادمة",
-        upcomingHint: "اضغط لعرض التفاصيل",
-        finishedHeading: "🏆 المباريات المنتهية والنتائج",
-        finishedHint: "تُحدث دورياً",
-        galleryHeading: "📸 أحدث الصور ومقتطفات الفعاليات",
-        galleryHint: "اضغط لعرض الصورة أو تشغيل الفيديو",
-        venuesTitle: "المواقع والملاعب الرسمية",
-        btnBackHome: "← العودة للرئيسية",
-        scorePending: "قادمة",
-        dateLbl: "التاريخ:",
-        timeLbl: "الوقت:",
-        locationLbl: "المكان:",
-        scoreLbl: "النتيجة:",
-        lblTournament: "البطولة / الفعالية:",
-        lblTeams: "المواجهة / الفرق:",
-        lblDateTime: "التاريخ والوقت:",
-        lblVenue: "الموقع / الصالة:",
-        lblScore: "النتيجة:",
-        lblNotes: "ملاحظات إضافية:",
-        viewOriginalMedia: "فتح الصورة / الفيديو بحجم كامل",
-        noUpcoming: "لا توجد مباريات قادمة لهذه البطولة حالياً.",
-        noFinished: "لا توجد نتائج مسجلة لهذه البطولة بعد.",
-        noMedia: "لا توجد صور مضافة لهذه البطولة حالياً.",
-        venues: [
-          "📍 صالة الاتحاد البحريني لكرة السلة (الماحوز)",
-          "📍 صالة وزارة التربية والتعليم (مدينة عيسى)",
-          "📍 استاد مدينة خليفة الرياضية",
-          "📍 نادي مدينة عيسى",
-          "📍 نادي الاتحاد الرياضي",
-          "📍 مدرسة غازي القصيبي الثانوية للبنات"
+    // ====== EXACT DATA FROM YOUR SCREENSHOTS ======
+    const SECTIONS = {
+      "sec-sports-activities": {
+        title: "قسم الأنشطة الرياضية",
+        about: "يسهم قسم الأنشطة الرياضية بإدارة التربية الرياضية في تطوير الرياضة المدرسية وتعزيز التميز الرياضي، من خلال أربع مجموعات متكاملة متمثلة في المسابقات الرياضية، والعروض الرياضية، ومراكز التدريب واللياقة البدنية، والتنظيم الميداني، بهدف تطوير البرامج والأنشطة الرياضية، ورعاية المواهب الطلابية، والارتقاء بالكفاءات المهنية، بما يواكب تطلعات الوزارة نحو رياضة مدرسية متميزة ومستدامة.",
+        events: [
+          // الابتدائية بنات
+          { title: "مسابقة كرة الطاولة", stage: "الابتدائية بنات", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الأحد والاثنين 20–21 سبتمبر 2026م إلى الأربعاء 23 سبتمبر 2026م", sortDate: "2026-09-20", endDate: "2026-09-23", period: "الصباحية" },
+          { title: "مسابقة كرة القدم", stage: "الابتدائية بنات", venue: "نادي باربار الرياضي / نادي النجمة الرياضي", dateText: "الأحد 11 أكتوبر 2026م إلى الأحد 18 أكتوبر 2026م", sortDate: "2026-10-11", endDate: "2026-10-18", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الابتدائية بنات", venue: "نادي النجمة الرياضي", dateText: "الأحد والاثنين 25–26 أكتوبر 2026م إلى الأربعاء 28 أكتوبر 2026م", sortDate: "2026-10-25", endDate: "2026-10-28", period: "الصباحية" },
+          { title: "مسابقة الكرة الطائرة", stage: "الابتدائية بنات", venue: "نادي المعامير الرياضي / نادي النجمة الرياضية", dateText: "الأحد 1 نوفمبر 2026م إلى الأحد 8 نوفمبر 2026م", sortDate: "2026-11-01", endDate: "2026-11-08", period: "الصباحية" },
+          { title: "مسابقة ألعاب القوى", stage: "الابتدائية بنات", venue: "ستاد البحرين الوطني", dateText: "الخميس 3 ديسمبر 2026م", sortDate: "2026-12-03", endDate: "2026-12-03", period: "الصباحية" },
+          // الإعدادية بنات
+          { title: "مسابقة كرة الطاولة", stage: "الإعدادية بنات", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الثلاثاء 22 سبتمبر 2026م إلى الأربعاء 23 سبتمبر 2026م", sortDate: "2026-09-22", endDate: "2026-09-23", period: "الصباحية" },
+          { title: "مسابقة الكرة الطائرة", stage: "الإعدادية بنات", venue: "نادي بني جمرة الرياضي", dateText: "الأحد 11 أكتوبر 2026م إلى الخميس 15 أكتوبر 2026م", sortDate: "2026-10-11", endDate: "2026-10-15", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الإعدادية بنات", venue: "نادي النجمة الرياضي", dateText: "الثلاثاء 27 أكتوبر 2026م", sortDate: "2026-10-27", endDate: "2026-10-27", period: "الصباحية" },
+          { title: "مسابقة كرة القدم", stage: "الإعدادية بنات", venue: "نادي النجمة الرياضي / نادي الاتحاد الرياضي", dateText: "الاثنين 9 نوفمبر 2026م إلى الإثنين 16 نوفمبر 2026م", sortDate: "2026-11-09", endDate: "2026-11-16", period: "الصباحية" },
+          { title: "مسابقة ألعاب القوى", stage: "الإعدادية بنات", venue: "ستاد البحرين الوطني", dateText: "الأربعاء 2 ديسمبر 2026م", sortDate: "2026-12-02", endDate: "2026-12-02", period: "الصباحية" },
+          // الثانوية بنات
+          { title: "مسابقة كرة الطاولة", stage: "الثانوية بنات", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الخميس 24 سبتمبر 2026م", sortDate: "2026-09-24", endDate: "2026-09-24", period: "الصباحية" },
+          { title: "مسابقة كرة اليد", stage: "الثانوية بنات", venue: "نادي الاتحاد الرياضي / نادي سماهيج الرياضي", dateText: "الأحد 18 أكتوبر 2026م إلى الأربعاء 21 أكتوبر 2026م", sortDate: "2026-10-18", endDate: "2026-10-21", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الثانوية بنات", venue: "نادي النجمة الرياضي", dateText: "الأربعاء 28 أكتوبر 2026م", sortDate: "2026-10-28", endDate: "2026-10-28", period: "الصباحية" },
+          { title: "مسابقة كرة السلة", stage: "الثانوية بنات", venue: "نادي النويدرات الرياضي / نادي مدينة عيسى الرياضي", dateText: "الأحد 1 نوفمبر 2026م إلى الأربعاء 4 نوفمبر 2026م", sortDate: "2026-11-01", endDate: "2026-11-04", period: "الصباحية" },
+          { title: "مسابقة ألعاب القوى", stage: "الثانوية بنات", venue: "ستاد البحرين الوطني", dateText: "الثلاثاء 1 ديسمبر 2026م", sortDate: "2026-12-01", endDate: "2026-12-01", period: "الصباحية" },
+          // الابتدائية بنين (هيئة تعليمية إناث)
+          { title: "مسابقة كرة الطاولة", stage: "الابتدائية بنين هيئة تعليمية إناث", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الخميس 24 سبتمبر 2026م", sortDate: "2026-09-24", endDate: "2026-09-24", period: "الصباحية" },
+          { title: "مسابقة كرة اليد", stage: "الابتدائية بنين هيئة تعليمية إناث", venue: "نادي النجمة الرياضي / نادي الدير الرياضي", dateText: "الأحد 11 أكتوبر 2026م إلى الأحد 18 أكتوبر 2026م", sortDate: "2026-10-11", endDate: "2026-10-18", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الابتدائية بنين هيئة تعليمية إناث", venue: "نادي النجمة الرياضي", dateText: "الخميس 29 أكتوبر 2026م", sortDate: "2026-10-29", endDate: "2026-10-29", period: "الصباحية" },
+          { title: "مسابقة الكرة الطائرة", stage: "الابتدائية بنين هيئة تعليمية إناث", venue: "نادي دار كليب الرياضي / نادي الدير الرياضي", dateText: "الأحد 1 نوفمبر 2026م إلى الأحد 8 نوفمبر 2026م (النجمة)", sortDate: "2026-11-01", endDate: "2026-11-08", period: "الصباحية" },
+          { title: "مسابقة ألعاب القوى", stage: "الابتدائية بنين هيئة تعليمية إناث", venue: "ستاد البحرين الوطني", dateText: "الأحد 6 ديسمبر 2026م", sortDate: "2026-12-06", endDate: "2026-12-06", period: "الصباحية" },
+          // بنين
+          { title: "مسابقة الكرة الطائرة", stage: "الابتدائية بنين", venue: "نادي الشباب الرياضي", dateText: "الأحد 20 سبتمبر 2026م إلى الأربعاء 23 سبتمبر 2026م", sortDate: "2026-09-20", endDate: "2026-09-23", period: "الصباحية" },
+          { title: "مسابقة كرة الطاولة", stage: "الابتدائية بنين", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الأحد 27 سبتمبر 2026م", sortDate: "2026-09-27", endDate: "2026-09-27", period: "الصباحية" },
+          { title: "مسابقة كرة الطاولة", stage: "الإعدادية بنين", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الإثنين 28 سبتمبر 2026م", sortDate: "2026-09-28", endDate: "2026-09-28", period: "الصباحية" },
+          { title: "مسابقة كرة الطاولة", stage: "الثانوية بنين", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الثلاثاء 29 سبتمبر 2026م", sortDate: "2026-09-29", endDate: "2026-09-29", period: "الصباحية" },
+          { title: "مسابقة كرة الطاولة (النهائيات لجميع المراحل)", stage: "النهائيات لجميع المراحل", venue: "الاتحاد البحريني لكرة الطاولة", dateText: "الأربعاء 30 سبتمبر 2026م", sortDate: "2026-09-30", endDate: "2026-09-30", period: "الصباحية" },
+          { title: "مسابقة كرة السلة", stage: "الإعدادية بنين", venue: "نادي مدينة عيسى / نادي النويدرات", dateText: "الخميس 1 أكتوبر 2026م إلى الأحد 11 أكتوبر 2026م", sortDate: "2026-10-01", endDate: "2026-10-11", period: "الصباحية" },
+          { title: "بطولة خالد بن حمد لكرة السلة للمدارس الثانوية", stage: "الثانوية بنين", venue: "نادي سترة الرياضي / الاتحاد البحريني لكرة السلة", dateText: "الأثنين 12 أكتوبر 2026م إلى أبريل 2027م يحدد لاحقاً", sortDate: "2027-04-01", endDate: "2027-04-30", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الابتدائية بنين", venue: "نادي الاتحاد الرياضي", dateText: "الثلاثاء 13 أكتوبر 2026م", sortDate: "2026-10-13", endDate: "2026-10-13", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الإعدادية بنين", venue: "نادي الاتحاد الرياضي", dateText: "الأربعاء 14 أكتوبر 2026م", sortDate: "2026-10-14", endDate: "2026-10-14", period: "الصباحية" },
+          { title: "مسابقة الريشة الطائرة", stage: "الثانوية بنين", venue: "نادي الاتحاد الرياضي", dateText: "الخميس 15 أكتوبر 2026م", sortDate: "2026-10-15", endDate: "2026-10-15", period: "الصباحية" },
+          { title: "بطولة خالد بن حمد لكرة اليد للمدارس الثانوية", stage: "الثانوية بنين", venue: "الاتحاد البحريني لكرة اليد / نادي الاتفاق الرياضي", dateText: "الإثنين 19 أكتوبر 2026م إلى أبريل 2027م يحدد لاحقاً", sortDate: "2027-04-01", endDate: "2027-04-30", period: "الصباحية" },
+          { title: "مسابقة كرة السلة", stage: "الابتدائية بنين", venue: "نادي النويدرات / نادي مدينة عيسى", dateText: "الإثنين 19 أكتوبر 2026م إلى الخميس 22 أكتوبر 2026م", sortDate: "2026-10-19", endDate: "2026-10-22", period: "الصباحية" },
+          { title: "مسابقة كرة اليد", stage: "الإعدادية بنين", venue: "نادي الشباب / نادي باربار", dateText: "الأحد 25 أكتوبر 2026م إلى الثلاثاء 3 نوفمبر 2026م", sortDate: "2026-10-25", endDate: "2026-11-03", period: "الصباحية" },
+          { title: "بطولة ناصر بن حمد لكرة القدم للمدارس الثانوية", stage: "الثانوية بنين", venue: "ملاعب الأندية الرياضية", dateText: "الأحد 1 نوفمبر 2026م إلى فبراير 2027م يحدد لاحقاً", sortDate: "2027-02-01", endDate: "2027-02-28", period: "الصباحية" },
+          { title: "ألعاب القوى", stage: "الثانوية بنين", venue: "ستاد البحرين الوطني", dateText: "الإثنين 7 ديسمبر 2026م", sortDate: "2026-12-07", endDate: "2026-12-07", period: "الصباحية" },
+          { title: "ألعاب القوى", stage: "الإعدادية بنين", venue: "ستاد البحرين الوطني", dateText: "الثلاثاء 8 ديسمبر 2026م", sortDate: "2026-12-08", endDate: "2026-12-08", period: "الصباحية" },
+          { title: "ألعاب القوى", stage: "الابتدائية بنين", venue: "ستاد البحرين الوطني", dateText: "الأربعاء 9 ديسمبر 2026م", sortDate: "2026-12-09", endDate: "2026-12-09", period: "الصباحية" },
+          // أنا نجم والبطولات الخاصة والإلكترونية
+          { title: "أنا نجم “ التجمع الأول للألعاب الرياضية لطلبة ذوي العزيمة “", stage: "الابتدائي بنين / وبنات", venue: "صالة الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "الثلاثاء 13 أكتوبر 2026م", sortDate: "2026-10-13", endDate: "2026-10-13", period: "الصباحية" },
+          { title: "بطولة الحبل المدرسية", stage: "جميع المراحل بنين / وبنات", venue: "صالة الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "19 أكتوبر 2026م إلى 23 أكتوبر 2026م", sortDate: "2026-10-19", endDate: "2026-10-23", period: "الصباحية" },
+          { title: "انا نجم“بطولة الحبل للطلبة ذوي العزيمة الإعاقة السمعية“", stage: "جميع المراحل بنين / وبنات", venue: "صالة الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "25 أكتوبر 2026م إلى 27 أكتوبر 2026م", sortDate: "2026-10-25", endDate: "2026-10-27", period: "الصباحية" },
+          { title: "بطولة اللياقة البدنية التنافسية", stage: "الإعدادي والثانوي بنين بنات", venue: "صالة الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "15 نوفمبر 2026م إلى 26 نوفمبر 2026م", sortDate: "2026-11-15", endDate: "2026-11-26", period: "الصباحية" },
+          { title: "أنا نجم” بطولة البوتشيا للطلبة ذوي العزيمة“", stage: "الإعدادي والثانوي بنين بنات", venue: "صالة الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "1 ديسمبر 2026م", sortDate: "2026-12-01", endDate: "2026-12-01", period: "الصباحية" },
+          { title: "أنا نجم“بطولة ألعاب القوى للطلبة ذوي العزيمة“", stage: "الإعدادي والثانوي بنين بنات", venue: "صالة وملاعب الإتحاد البحريني لرياضة ذوي الإعاقة", dateText: "2 ديسمبر 2026م إلى 3 ديسمبر 2026م", sortDate: "2026-12-02", endDate: "2026-12-03", period: "الصباحية" },
+          { title: "بطولة وزارة التربية والتعليم للألعاب الإلكترونية", stage: "الإعدادية بنات", venue: "مركز وزارة التربية والتعليم للأنشطة", dateText: "الإثنين 9 نوفمبر 2026م إلى الخميس 19 نوفمبر 2026م", sortDate: "2026-11-09", endDate: "2026-11-19", period: "الصباحية" },
+          { title: "بطولة وزارة التربية والتعليم للألعاب الإلكترونية", stage: "الثانوية بنات", venue: "مركز وزارة التربية والتعليم للأنشطة", dateText: "الأربعاء 11 نوفمبر 2026م إلى الخميس 19 نوفمبر 2026م", sortDate: "2026-11-11", endDate: "2026-11-19", period: "الصباحية" },
+          { title: "بطولة وزارة التربية والتعليم للألعاب الإلكترونية", stage: "الإعدادية بنين", venue: "مركز وزارة التربية والتعليم للأنشطة", dateText: "الأحد 8 نوفمبر 2026م إلى الخميس 19 نوفمبر 2026م", sortDate: "2026-11-08", endDate: "2026-11-19", period: "الصباحية" },
+          { title: "بطولة وزارة التربية والتعليم للألعاب الإلكترونية", stage: "الثانوية بنين", venue: "مركز وزارة التربية والتعليم للأنشطة", dateText: "الثلاثاء 10 نوفمبر 2026م إلى الخميس 19 نوفمبر 2026م", sortDate: "2026-11-10", endDate: "2026-11-19", period: "الصباحية" }
         ]
       },
-      en: {
-        brandTitle: "Sports Events & Programs - National Teams Section",
-        brandSubtitle: "Ministry of Education - Kingdom of Bahrain",
-        uploadBtnText: "Upload Media",
-        pillHome: "🏠 Home & Calendar",
-        pillFootball: "⚽ Nasser bin Hamad Football Cup",
-        pillBasketball: "🏀 Khalid bin Hamad Basketball Cup",
-        pillEsports: "🎮 Esports Championship",
-        pillExcellence: "🏆 Student Excellence Award",
-        pillMedia: "📷 Media Gallery",
-        calendarTitle: "📅 Comprehensive Calendar 2026-2027",
-        calendarHint: "Click on any day for match details",
-        weekDays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-        upcomingHeading: "⚡ Upcoming Events & Matches",
-        upcomingHint: "Click for full details",
-        finishedHeading: "🏆 Finished Matches & Results",
-        finishedHint: "Updated regularly",
-        galleryHeading: "📸 Latest Photos & Media Highlights",
-        galleryHint: "Click to enlarge photo or play video",
-        venuesTitle: "Official Venues & Stadiums",
-        btnBackHome: "← Back to Home",
-        scorePending: "Upcoming",
-        dateLbl: "Date:",
-        timeLbl: "Time:",
-        locationLbl: "Venue:",
-        scoreLbl: "Score:",
-        lblTournament: "Tournament / Event:",
-        lblTeams: "Matchup / Teams:",
-        lblDateTime: "Date & Time:",
-        lblVenue: "Venue / Court:",
-        lblScore: "Score:",
-        lblNotes: "Additional Notes:",
-        viewOriginalMedia: "Open Full Quality Image / Video",
-        noUpcoming: "No upcoming matches currently scheduled.",
-        noFinished: "No finished match results recorded yet.",
-        noMedia: "No photos available for this section yet.",
-        venues: [
-          "📍 Bahrain Basketball Association Arena (Um Al Hassam)",
-          "📍 Ministry of Education Hall (Isa Town)",
-          "📍 Khalifa Sports City Stadium",
-          "📍 Isa Town Sports Club",
-          "📍 Al Ittihad Sports Club",
-          "📍 Ghazi Al Gosaibi Secondary Girls School"
+      "sec-scouts": {
+        title: "قسم الأنشطة الكشفية",
+        about: "يُعد قسم الأنشطة الكشفية القسم المعني بإدارة التربية الرياضية المعني بتطوير الحركة الكشفية المدرسية وتعزيز دورها في بناء شخصية الطلبة وتنمية قدراتهم ومهاراتهم، من خلال منظومة متكاملة من البرامج والأنشطة الكشفية والتربوية والقيادية والتطوعية، التي تستند إلى المبادئ والقيم الكشفية الأصيلة، وتواكب التوجهات التربوية الحديثة",
+        events: [
+          { title: "مسابقة المواهب الكشفية", stage: "جميع المراحل الكشفية", venue: "—", dateText: "27 – 28 أكتوبر 2026", sortDate: "2026-10-27", endDate: "2026-10-28", period: "—" },
+          { title: "مهرجان الدائرة الزرقاء", stage: "جميع المراحل الكشفية", venue: "—", dateText: "11 نوفمبر 2026", sortDate: "2026-11-11", endDate: "2026-11-11", period: "—" },
+          { title: "حفل الوعد والقبول", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر فبراير", sortDate: "2027-02-01", endDate: "2027-02-28", period: "—" },
+          { title: "مسابقة حفظ وتجويد القرآن الكريم", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر فبراير", sortDate: "2027-02-01", endDate: "2027-02-28", period: "—" },
+          { title: "مسابقة أحفاد بلال (مسابقة الأذان)", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر فبراير", sortDate: "2027-02-01", endDate: "2027-02-28", period: "—" },
+          { title: "مهرجان القرقاعون الكشفي", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر فبراير", sortDate: "2027-02-01", endDate: "2027-02-28", period: "—" },
+          { title: "معرض ثمار وظلال", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر مارس", sortDate: "2027-03-01", endDate: "2027-03-31", period: "—" },
+          { title: "مهرجان يوم الأخوة الكشفية العربية", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر مارس", sortDate: "2027-03-01", endDate: "2027-03-31", period: "—" },
+          { title: "مهرجان صحتي", stage: "جميع المراحل الكشفية", venue: "—", dateText: "شهر أبريل", sortDate: "2027-04-01", endDate: "2027-04-30", period: "—" },
+          { title: "الاحتفاء بمرور مئة عام على تأسيس الحركة الكشفية في مملكة البحرين", stage: "جميع المراحل الكشفية", venue: "—", dateText: "طوال العام 2027", sortDate: "2027-01-01", endDate: "2027-12-31", period: "—" }
         ]
+      },
+      "sec-facilities": {
+        title: "قسم التجهيزات والمرافق الرياضية",
+        about: "يُعنى قسم التجهيزات والمرافق الرياضية بتطوير وتهيئة البيئة الرياضية في المدارس الحكومية، ودعم العملية التعليمية وتعزيز تنفيذ المناهج الرياضية، وبمتابعة احتياجات المدارس من المرافق والأدوات والتجهيزات الرياضية، والمساهمة في تطويرها ورفع كفاءتها، إلى جانب المشاركة في أعمال الصيانة الشاملة للمدارس، ودراسة المشاريع الرياضية الجديدة، وإعداد المواصفات الفنية ذات الصلة، وتنظيم استخدام الصالات الرياضية المدرسية، وكذلك تنظيم حجوزات مركز وزارة التربية والتعليم للأنشطة حيث يعد المركز الواجهة الرئيسية التي تعكس هوية الوزارة من خلال توفير قاعات لإقامة البرامج والاجتماعات والفعاليات والورش والدرات التدريبية للطلبة والمعلمين.",
+        events: []
+      },
+      "sec-teams": {
+        title: "قسم المنتخبات الطلابية الرياضية",
+        about: "",
+        events: []
+      },
+      "sec-events": {
+        title: "قسم الفعاليات والبرامج الرياضية",
+        about: "",
+        events: []
       }
     };
 
-    const tournamentPagesData = {
-      home: {
-        ar: { 
-          title: "عن الفعاليات والبرامج الرياضية", 
-          desc: "مرحباً بكم في البوابة الرقمية الرسمية لقسم المنتخبات المدرسية بإدارة التربية الرياضية في وزارة التربية والتعليم. تصفحوا روزنامة الفعاليات وجداول ومواعيد ونتائج كافة البطولات والمسابقات الرياضية." 
-        },
-        en: { 
-          title: "About School Sports Events & Programs", 
-          desc: "Welcome to the official digital portal of the National Teams Section at the Physical Education Directorate - Ministry of Education. Explore full calendars, fixtures, scores, and media for all school championships." 
-        },
-        showCalendar: true,
-        showGallery: true
-      },
-      football: {
-        ar: { 
-          title: "بطولة ناصر بن حمد لكرة القدم", 
-          desc: "تعد بطولة ناصر بن حمد لكرة القدم للمرحلة الثانوية، التي تنظمها وزارة التربية والتعليم متمثلة بإدارة التربية الرياضية هي من الخطوات الأساسية لاكتشاف ورعاية المواهب الكروية الطلابية، وتعزيز القيم الوطنية والروح الرياضية، والارتقاء بمستوى الرياضة المدرسية، بما يسهم في رفد الأندية والمنتخبات باللاعبين المتميزين." 
-        },
-        en: { 
-          title: "Nasser bin Hamad Football Championship", 
-          desc: "Organized by the Ministry of Education through the Physical Education Directorate, the Nasser bin Hamad Secondary Schools Football Championship is an essential initiative to discover and nurture student football talent, strengthen national values and sportsmanship, elevate school sports, and supply national clubs and teams with outstanding athletes." 
-        },
-        showCalendar: false,
-        showGallery: true
-      },
-      basketball: {
-        ar: { 
-          title: "بطولة خالد بن حمد لكرة السلة", 
-          desc: "تُجسد بطولة خالد بن حمد لكرة السلة للمدارس الثانوية رؤيةً طموحة تؤمن بأن الرياضة المدرسية ليست مجرد نشاط تنافسي، بل تهدف إلى تعزيز قيم القيادة والعمل الجماعي والانضباط، وتنمية المهارات الرياضية لدى الطلبة، إلى جانب اكتشاف المواهب الوطنية الواعدة ورعايتها، بما يسهم في رفد الأندية والمنتخبات بكفاءات رياضية متميزة." 
-        },
-        en: { 
-          title: "Khalid bin Hamad Basketball Championship", 
-          desc: "The Khalid bin Hamad Secondary Schools Basketball Championship embodies an ambitious vision where school sports transcend mere competition. It fosters leadership, teamwork, and discipline while developing athletic skills and scouting promising national talent to enrich Bahraini clubs and national teams with distinguished sporting competencies." 
-        },
-        showCalendar: false,
-        showGallery: true
-      },
-      esports: {
-        ar: { 
-          title: "بطولة الألعاب الإلكترونية", 
-          desc: "تُقام بطولة الألعاب الإلكترونية في نسختها الأولى بمشاركة طلبة المرحلة الثانوية والإعدادية (بنين وبنات)، في لعبة واحدة (فيفا) باعتبارها خطوة تأسيسية لإطلاق البطولة، نظراً لشعبيتها الواسعة بين الطلبة والطالبات، وملاءمتها لمختلف الفئات العمرية، وسهولة تنظيم منافساتها. ومن المقرر التوسع مستقبلاً في إدراج ألعاب إلكترونية متنوعة ضمن النسخ القادمة، بما يعزز فرص المشاركة ويستقطب شريحة أكبر من الطلبة." 
-        },
-        en: { 
-          title: "MOE Esports Championship", 
-          desc: "The inaugural edition of the MOE Esports Championship features secondary and intermediate students (boys and girls) competing in EA Sports FC (FIFA) as a foundational launch title, chosen for its widespread popularity, suitability across age groups, and streamlined tournament structure. Future editions are scheduled to expand into diverse esports titles to broaden participation and engage a wider demographic of students." 
-        },
-        showCalendar: false,
-        showGallery: true
-      },
-      excellence: {
-        ar: { 
-          title: "جائزة الطالب المتميز في المجال الثقافي والرياضي", 
-          desc: "تُعنى الجائزة بتكريم الطلبة المتميزين في الجانب المعرفي والثقافي المرتبط بالرياضة، من خلال إبراز معارفهم في القوانين والتاريخ والمفاهيم الرياضية، بما يُكمل الجوانب المهارية والأدائية. وتستهدف طلبة المرحلة الثانوية من البنين والبنات." 
-        },
-        en: { 
-          title: "Student Excellence Award in Sports and Culture", 
-          desc: "This award honors students who demonstrate excellence in the intellectual and cultural dimensions of athletics by showcasing their knowledge of sports rules, sports history, and athletic concepts—complementing physical skill and performance. It is dedicated to secondary school students across boys' and girls' divisions." 
-        },
-        showCalendar: false,
-        showGallery: true
-      },
-      media: {
-        ar: { 
-          title: "معرض الوسائط الكامل (الصور والفيديوهات)", 
-          desc: "التغطيات المصورة والتقارير المرئية لكافة الفعاليات والبطولات الرياضية المعتمدة بعد مراجعتها وتوثيقها من فريق اللجنة الإعلامية." 
-        },
-        en: { 
-          title: "Full Media Gallery (Photos & Videos)", 
-          desc: "Comprehensive photo and video highlights documenting all official school tournaments and athletic festivals after verification by the media committee." 
-        },
-        showCalendar: false,
-        showGallery: true
-      }
-    };
-
-    const baseVerifiedMatches = [
-      { id: "FB-01", pageKey: "football", date: "2026-11-08", time: "08:30 AM", score: "2 - 1",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة مدينة عيسى الثانوية للبنين", teamB: "مركز ناصر العلمي والتقني", location: "نادي مدينة عيسى", notes: "الجولة الأولى - المجموعة الأولى" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Isa Town Secondary Boys School", teamB: "Nasser Vocational Training Centre (NVTC)", location: "Isa Town Sports Club", notes: "Round 1 - Group 1" }
-      },
-      { id: "FB-02", pageKey: "football", date: "2026-11-08", time: "08:30 AM", score: "3 - 0",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة بيان البحرين", teamB: "مدرسة الحكمة الدولية", location: "نادي الاتحاد الرياضي", notes: "الجولة الأولى - المجموعة الأولى" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Bahrain Bayan School", teamB: "Al Hekma International School", location: "Al Ittihad Sports Club", notes: "Round 1 - Group 1" }
-      },
-      { id: "FB-03", pageKey: "football", date: "2026-11-09", time: "08:30 AM", score: "1 - 1",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة الشيخ عيسى بن علي الثانوية", teamB: "مدرسة الرفاع الشرقي الثانوية", location: "نادي مدينة عيسى", notes: "الجولة الأولى - المجموعة الثانية" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Shaikh Isa bin Ali Secondary School", teamB: "East Riffa Secondary School", location: "Isa Town Sports Club", notes: "Round 1 - Group 2" }
-      },
-      { id: "FB-04", pageKey: "football", date: "2026-11-09", time: "08:30 AM", score: "2 - 0",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة المعارف الحديثة", teamB: "مدرسة الإبداع الخاصة", location: "نادي الاتحاد الرياضي", notes: "الجولة الأولى - المجموعة الثانية" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Modern Knowledge Schools (MKS)", teamB: "Al Ibdaa Private School", location: "Al Ittihad Sports Club", notes: "Round 1 - Group 2" }
-      },
-      { id: "FB-05", pageKey: "football", date: "2026-11-10", time: "08:30 AM", score: "4 - 1",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة أحمد العمران الثانوية", teamB: "مدرسة النعيم الثانوية", location: "نادي مدينة عيسى", notes: "الجولة الأولى - المجموعة الثالثة" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Ahmed Al Omran Secondary School", teamB: "Al Naim Secondary School", location: "Isa Town Sports Club", notes: "Round 1 - Group 3" }
-      },
-      { id: "FB-06", pageKey: "football", date: "2026-11-10", time: "08:30 AM", score: "2 - 3",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة النور العالمية", teamB: "مدارس الفلاح الخاصة", location: "نادي الاتحاد الرياضي", notes: "الجولة الأولى - المجموعة الثالثة" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Al Noor International School", teamB: "Al Falah Private Schools", location: "Al Ittihad Sports Club", notes: "Round 1 - Group 3" }
-      },
-      { id: "FB-07", pageKey: "football", date: "2026-11-11", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "مدرسة الجابرية الثانوية الصناعية", teamB: "مدرسة الهداية الخليفية الثانوية", location: "نادي مدينة عيسى", notes: "الجولة الأولى - المجموعة الرابعة" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "Al Jabriya Technical Secondary School", teamB: "Al Hidaya Al Khalifia Secondary School", location: "Isa Town Sports Club", notes: "Round 1 - Group 4" }
-      },
-      { id: "FB-08", pageKey: "football", date: "2026-11-11", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة ناصر بن حمد للقدم", teamA: "المدرسة البريطانية في البحرين", teamB: "مدرسة سانت كريستوفر", location: "نادي الاتحاد الرياضي", notes: "الجولة الأولى - المجموعة الرابعة" },
-        en: { tournament: "Nasser bin Hamad Football Cup", teamA: "British School of Bahrain (BSB)", teamB: "St Christopher's School", location: "Al Ittihad Sports Club", notes: "Round 1 - Group 4" }
-      },
-      { id: "BB-01", pageKey: "basketball", date: "2026-11-15", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة خالد بن حمد للسلة", teamA: "مدرسة أحمد العمران", teamB: "مدرسة الشيخ عبد الله بن عيسى", location: "صالة الاتحاد بالماحوز", notes: "دور المجموعات - مباراة 1" },
-        en: { tournament: "Khalid bin Hamad Basketball Cup", teamA: "Ahmed Al Omran Secondary School", teamB: "Shaikh Abdullah bin Isa Secondary School", location: "BBA Arena (Um Al Hassam)", notes: "Group Stage Opener" }
-      },
-      { id: "BB-02", pageKey: "basketball", date: "2026-11-15", time: "09:30 AM", score: "",
-        ar: { tournament: "بطولة خالد بن حمد للسلة", teamA: "مدرسة الرفاع الشرقي", teamB: "مدرسة المحرق الثانوية", location: "صالة الاتحاد بالماحوز", notes: "دور المجموعات - مباراة 2" },
-        en: { tournament: "Khalid bin Hamad Basketball Cup", teamA: "East Riffa Secondary School", teamB: "Muharraq Secondary School", location: "BBA Arena (Um Al Hassam)", notes: "Group Stage (Match 2)" }
-      },
-      { id: "ES-01", pageKey: "esports", date: "2026-11-08", time: "08:30 AM", score: "2 - 0",
-        ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "تصفيات المرحلة الإعدادية (بنين)", teamB: "تصفيات تمهيدية", location: "صالة وزارة التربية (مدينة عيسى)", notes: "اليوم الأول: إعدادي بنين" },
-        en: { tournament: "MOE Esports Championship", teamA: "Intermediate Boys Division", teamB: "Preliminary Qualifiers", location: "Ministry of Education Hall (Isa Town)", notes: "Day 1: Intermediate Boys" }
-      },
-      { id: "ES-03", pageKey: "esports", date: "2026-11-10", time: "11:30 AM", score: "1 - 0",
-        ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "مدرسة الشيخ عيسى بن علي", teamB: "مدرسة مدينة عيسى الثانوية", location: "صالة وزارة التربية (مدينة عيسى)", notes: "تصفيات المرحلة الثانوية (بنين)" },
-        en: { tournament: "MOE Esports Championship", teamA: "Shaikh Isa bin Ali Secondary School", teamB: "Isa Town Secondary School", location: "Ministry of Education Hall (Isa Town)", notes: "Secondary Boys Qualifiers" }
-      },
-      { id: "ES-10", pageKey: "esports", date: "2026-11-19", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "مباريات الدور ربع النهائي", teamB: "المتأهلون من المجموعات", location: "صالة وزارة التربية (مدينة عيسى)", notes: "الدور ربع النهائي للبطولة" },
-        en: { tournament: "MOE Esports Championship", teamA: "Quarter-Finals Matches", teamB: "Group Stage Qualifiers", location: "Ministry of Education Hall (Isa Town)", notes: "Quarter-Finals Championship Round" }
-      },
-      { id: "ES-11", pageKey: "esports", date: "2026-11-22", time: "08:30 AM", score: "",
-        ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "بطولة الجامعات للألعاب الإلكترونية", teamB: "جامعات مملكة البحرين", location: "صالة وزارة التربية (مدينة عيسى)", notes: "المنافسات الرسمية لمنتخبات الجامعات" },
-        en: { tournament: "MOE Esports Championship", teamA: "Universities Esports Championship", teamB: "Bahrain Universities", location: "Ministry of Education Hall (Isa Town)", notes: "Universities Official Division" }
-      },
-      { id: "ES-14", pageKey: "esports", date: "2026-11-25", time: "09:00 AM", score: "",
-        ar: { tournament: "بطولة الألعاب الإلكترونية", teamA: "المباراة الختامية والتتويج", teamB: "المتأهل للنهائي", location: "صالة وزارة التربية (مدينة عيسى)", notes: "الحفل الختامي وتتويج أبطال الألعاب الإلكترونية" },
-        en: { tournament: "MOE Esports Championship", teamA: "Grand Finals & Awards Ceremony", teamB: "Finalists", location: "Ministry of Education Hall (Isa Town)", notes: "Grand Final & Podium Ceremony" }
-      },
-      { id: "EX-01", pageKey: "excellence", date: "2026-11-29", time: "09:00 AM", score: "",
-        ar: { tournament: "جائزة الطالب المتميز", teamA: "مدارس المرحلة الثانوية (بنين)", teamB: "سباق F1 للمدارس", location: "مدرسة غازي القصيبي الثانوية للبنات", notes: "السلام الوطني 9:00، الجولة الأولى 9:05، سباق F1 10:30" },
-        en: { tournament: "Student Excellence Award", teamA: "Secondary Schools (Boys)", teamB: "Schools F1 Race Challenge", location: "Ghazi Al Gosaibi Secondary Girls School", notes: "National Anthem 9:00, Round 1 9:05, F1 10:30" }
-      },
-      { id: "EX-02", pageKey: "excellence", date: "2026-11-30", time: "09:00 AM", score: "",
-        ar: { tournament: "جائزة الطالب المتميز", teamA: "مدارس المرحلة الثانوية (بنات)", teamB: "سباق F1 للمدارس والتتويج", location: "مدرسة غازي القصيبي الثانوية للبنات", notes: "نهائيات الفتيات وتتويج الفائزين الساعة 12:00 ظهراً" },
-        en: { tournament: "Student Excellence Award", teamA: "Secondary Schools (Girls)", teamB: "Schools F1 Race & Podium Ceremony", location: "Ghazi Al Gosaibi Secondary Girls School", notes: "Girls Finals & Podium Ceremony at 12:00 PM" }
-      }
+    // Sample pending photos for testing the login approval modal before Apps Script is wired
+    let pendingPhotos = [
+      { id: "sample-1", section: "قسم الأنشطة الرياضية", title: "صورة تجريبية - بطولة المدارس", url: "https://via.placeholder.com/300x200/004c97/ffffff?text=Pending+Photo" }
     ];
 
-    const MATCHES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFrEKvM8AglCT3swkTUdmsnX2zhkMvnS2SrYMCSCHDFLBRFRXT1uCPDmHY2Nr33rNJswpFbfTu-E6A/pub?output=csv";
-    const MEDIA_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQzaz5nQ6lBjDYfXFICtoT8WKEepIbQJg6a1W9SRwq8dV3rltw97NVLVx-nzvxz3GY737Uuzv7loLOV/pub?output=csv";
+    let calYear = 2027;
+    let calMonth = 0; // Opens to Jan 2027 (upcoming)
 
-    let activeRoster = [...baseVerifiedMatches];
-    let mediaGallery = [];
-
-    function parseCsvLine(line) {
-      const result = [];
-      let current = "";
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = "";
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
+    function isUpcoming(ev) {
+      return new Date(ev.endDate + "T23:59:59") >= TODAY;
     }
 
-    function normalizeDateStr(dateStr) {
-      if (!dateStr) return "";
-      const clean = dateStr.trim();
-      if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(clean)) {
-        const [y, m, d] = clean.split("-").map(Number);
-        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      }
-      if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(clean)) {
-        const parts = clean.split(/[\/\-]/).map(Number);
-        let day, month, year = parts[2];
-        if (parts[0] > 12) {
-          day = parts[0];
-          month = parts[1];
-        } else {
-          if (parts[1] > 12) {
-            month = parts[0];
-            day = parts[1];
-          } else {
-            month = parts[0];
-            day = parts[1];
-          }
-        }
-        return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      }
-      return clean;
-    }
-
-    function parseMatchTimestamp(dateStr) {
-      const normalized = normalizeDateStr(dateStr);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
-        const [y, m, d] = normalized.split("-").map(Number);
-        return new Date(y, m - 1, d).getTime();
-      }
-      const parsed = Date.parse(normalized);
-      return isNaN(parsed) ? 0 : parsed;
-    }
-
-    function getDriveId(url) {
-      if (!url) return null;
-      const cleanUrl = url.split(",")[0].trim();
-      const match = cleanUrl.match(/id=([a-zA-Z0-9_-]+)/) || cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      return match ? match[1] : null;
-    }
-
-    function formatDriveImage(driveUrl) {
-      const fileId = getDriveId(driveUrl);
-      if (fileId) {
-        return `https://lh3.googleusercontent.com/d/${fileId}`;
-      }
-      return driveUrl ? driveUrl.split(",")[0].trim() : "";
-    }
-
-    function formatDrivePreview(driveUrl) {
-      const fileId = getDriveId(driveUrl);
-      if (fileId) {
-        return `https://drive.google.com/file/d/${fileId}/preview`;
-      }
-      return driveUrl ? driveUrl.split(",")[0].trim() : "";
-    }
-
-    function getSportStripeClass(pageKey, tournamentText = "") {
-      const t = (tournamentText || "").toLowerCase();
-      if (pageKey === "football" || t.includes("قدم") || t.includes("foot")) return "stripe-football";
-      if (pageKey === "basketball" || t.includes("سلة") || t.includes("basket")) return "stripe-basketball";
-      if (pageKey === "esports" || t.includes("إلكترونية") || t.includes("esport")) return "stripe-esports";
-      if (pageKey === "excellence" || t.includes("متميز") || t.includes("award")) return "stripe-excellence";
-      return "stripe-general";
-    }
-
-    function getShortGameLabel(match, lang) {
-      const d = match[lang] || match.ar;
-      if (match.pageKey === "football") return `⚽ ${d.teamA}`;
-      if (match.pageKey === "basketball") return `🏀 ${d.teamA}`;
-      if (match.pageKey === "esports") return `🎮 ${d.teamA}`;
-      if (match.pageKey === "excellence") return `🏆 ${d.teamA}`;
-      return `${d.tournament || d.teamA}`;
-    }
-
-    async function syncGoogleSheetData() {
-      try {
-        const res = await fetch(MATCHES_CSV_URL + "&t=" + Date.now());
-        const text = await res.text();
-        const rows = text.trim().split(/\r?\n/).slice(1);
-
-        if (rows.length > 0) {
-          rows.forEach((row, i) => {
-            if (!row.trim()) return;
-            const cols = parseCsvLine(row);
-            if (cols[2] && cols[3]) {
-              const rawId = (cols[0] || "").trim();
-              const rawDate = normalizeDateStr(cols[4] || "2026-11-15");
-              const rawTeamA = cols[2];
-              const rawTeamB = cols[3];
-              const rawTournament = cols[1] || "بطولة مدرسية";
-              const rawTime = cols[5] || "08:30 AM";
-              const rawLocation = cols[6] || "صالة وزارة التربية والتعليم";
-              const rawScore = (cols[7] || "").trim();
-              const rawNotes = cols[9] || "";
-
-              const isGirlsNov9or10 = (rawDate === "2026-11-09" || rawDate === "2026-11-10") &&
-                                      (rawTeamA.includes("بنات") || rawTeamB.includes("بنات") || rawNotes.includes("بنات") || rawNotes.includes("فتيات"));
-              if (isGirlsNov9or10) return;
-
-              let pKey = "home";
-              if (rawTournament.includes("قدم") || rawTournament.includes("ناصر") || rawTournament.toLowerCase().includes("foot")) pKey = "football";
-              else if (rawTournament.includes("سلة") || rawTournament.includes("خالد") || rawTournament.toLowerCase().includes("basket")) pKey = "basketball";
-              else if (rawTournament.includes("إلكترونية") || rawTournament.toLowerCase().includes("esport")) pKey = "esports";
-              else if (rawTournament.includes("طالب") || rawTournament.includes("متميز") || rawTournament.toLowerCase().includes("award")) pKey = "excellence";
-
-              const sheetObj = {
-                id: rawId || "SH-" + (i + 1),
-                pageKey: pKey,
-                date: rawDate,
-                time: rawTime,
-                score: rawScore,
-                ar: { 
-                  tournament: rawTournament, 
-                  teamA: rawTeamA, 
-                  teamB: rawTeamB, 
-                  location: rawLocation, 
-                  notes: rawNotes 
-                },
-                en: { 
-                  tournament: translateText(rawTournament), 
-                  teamA: translateText(rawTeamA), 
-                  teamB: translateText(rawTeamB), 
-                  location: translateText(rawLocation), 
-                  notes: translateText(rawNotes) 
-                }
-              };
-
-              const matchIdx = activeRoster.findIndex(r =>
-                (rawId && r.id.toLowerCase() === rawId.toLowerCase()) ||
-                (r.date === rawDate && r.ar.teamA === rawTeamA && r.ar.teamB === rawTeamB)
-              );
-
-              if (matchIdx > -1) {
-                activeRoster[matchIdx] = {
-                  ...activeRoster[matchIdx],
-                  date: sheetObj.date,
-                  time: sheetObj.time || activeRoster[matchIdx].time,
-                  score: sheetObj.score !== "" ? sheetObj.score : activeRoster[matchIdx].score,
-                  ar: {
-                    ...activeRoster[matchIdx].ar,
-                    location: rawLocation || activeRoster[matchIdx].ar.location,
-                    notes: rawNotes || activeRoster[matchIdx].ar.notes
-                  },
-                  en: {
-                    ...activeRoster[matchIdx].en,
-                    location: translateText(rawLocation) || activeRoster[matchIdx].en.location,
-                    notes: translateText(rawNotes) || activeRoster[matchIdx].en.notes
-                  }
-                };
-              } else {
-                activeRoster.push(sheetObj);
-              }
-            }
-          });
-        }
-      } catch (err) {
-        console.warn("Using offline verified tournament schedule:", err);
-      }
-
-      distributeMatches(currentPage);
-      renderCalendarGrid();
-    }
-
-    async function syncMediaData() {
-      try {
-        const res = await fetch(MEDIA_CSV_URL + "&t=" + Date.now());
-        const text = await res.text();
-        const rows = text.trim().split(/\r?\n/).slice(1);
-
-        const loadedGallery = [];
-
-        rows.forEach(row => {
-          if (!row.trim()) return;
-          const cols = parseCsvLine(row);
-          const title = cols[1] || "تغطية مصورة للفعاليات";
-          const mediaType = cols[3] || "Photograph";
-          const rawLink = cols[5] || "";
-          const tournament = cols[8] || "فعالية رياضية مدرسية";
-          const status = cols[11] || "";
-
-          if (rawLink && status.toLowerCase().includes("approved")) {
-            let pKey = "home";
-            if (tournament.includes("قدم") || tournament.includes("ناصر")) pKey = "football";
-            else if (tournament.includes("سلة") || tournament.includes("خالد")) pKey = "basketball";
-            else if (tournament.includes("إلكترونية")) pKey = "esports";
-            else if (tournament.includes("طالب") || tournament.includes("متميز")) pKey = "excellence";
-
-            loadedGallery.push({
-              pageKey: pKey,
-              rawLink: rawLink.split(",")[0].trim(),
-              imgUrl: formatDriveImage(rawLink),
-              previewUrl: formatDrivePreview(rawLink),
-              mediaType: mediaType.toLowerCase().includes("video") ? "video" : "image",
-              ar: { title: title, tournament: tournament, desc: title },
-              en: { title: translateText(title), tournament: translateText(tournament), desc: translateText(title) }
-            });
-          }
+    function getAllEvents() {
+      const list = [];
+      for (const [secKey, sec] of Object.entries(SECTIONS)) {
+        sec.events.forEach(ev => {
+          list.push({ ...ev, sectionKey: secKey, sectionTitle: sec.title });
         });
-
-        if (loadedGallery.length > 0) {
-          mediaGallery = loadedGallery;
-          renderGallery(currentPage === "home" || currentPage === "media" ? null : currentPage);
-        }
-      } catch (e) {
-        console.warn("Could not sync media responses:", e);
       }
+      return list;
     }
 
-    function renderMonthSelector() {
-      const container = document.getElementById("monthSelector");
-      container.innerHTML = monthsCatalog.map(m => {
-        const isActive = (m.year === selectedYear && m.month === selectedMonth);
-        const label = currentLang === "ar" ? m.ar : m.en;
-        return `
-          <div class="month-pill ${isActive ? 'active' : ''}" data-year="${m.year}" data-month="${m.month}">
-            ${label}
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll(".month-pill").forEach(pill => {
-        pill.addEventListener("click", () => {
-          selectedYear = parseInt(pill.getAttribute("data-year"));
-          selectedMonth = parseInt(pill.getAttribute("data-month"));
-          renderMonthSelector();
-          renderCalendarGrid();
-        });
+    // Navigation
+    function showView(viewId) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
       });
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
 
-      const activePill = container.querySelector(".month-pill.active");
-      if (activePill) {
-        activePill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      if (viewId === 'home') {
+        document.getElementById('view-home').classList.add('active');
+        renderCalendar();
+      } else if (viewId === 'past-games') {
+        document.getElementById('view-past-games').classList.add('active');
+        renderPastGames();
+      } else if (SECTIONS[viewId]) {
+        const container = document.getElementById('view-section-detail');
+        container.classList.add('active');
+        renderSectionDetail(viewId);
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderCalendarGrid() {
-      const tbody = document.getElementById("calendarTableBody");
-      const firstDay = new Date(selectedYear, selectedMonth - 1, 1).getDay();
-      const totalDays = new Date(selectedYear, selectedMonth, 0).getDate();
+    // Render Section Page: About Us -> Upcoming Games -> Past Games Button
+    function renderSectionDetail(secKey) {
+      const sec = SECTIONS[secKey];
+      const upcoming = sec.events.filter(isUpcoming);
+      const container = document.getElementById('view-section-detail');
 
-      let html = "<tr>";
-      for (let i = 0; i < firstDay; i++) {
-        html += `<td></td>`;
-      }
+      const aboutHtml = sec.about
+        ? `<div class="about-box">${sec.about}</div>`
+        : `<div class="empty-state">لم يتم إضافة نبذة عن هذا القسم بعد.</div>`;
 
-      for (let day = 1; day <= totalDays; day++) {
-        const dayOfWeek = (firstDay + day - 1) % 7;
-        if (dayOfWeek === 0 && day !== 1) {
-          html += `</tr><tr>`;
-        }
+      const upcomingHtml = upcoming.length
+        ? `<div class="table-scroll-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>البطولة / المسابقة / الفعالية</th>
+                  <th>المرحلة</th>
+                  <th>الملاعب</th>
+                  <th>الفترة الزمنية</th>
+                  <th>الفترة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${upcoming.map(ev => `
+                  <tr>
+                    <td><strong>${ev.title}</strong></td>
+                    <td>${ev.stage}</td>
+                    <td>${ev.venue}</td>
+                    <td>${ev.dateText}</td>
+                    <td><span class="badge badge-blue">${ev.period}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`
+        : `<div class="empty-state">لا توجد فعاليات قادمة مسجلة حالياً لهذا القسم.</div>`;
 
-        const dateStr = `${selectedYear}-${selectedMonth < 10 ? '0' + selectedMonth : selectedMonth}-${day < 10 ? '0' + day : day}`;
-        
-        const dayMatches = activeRoster.filter(m => m.date === dateStr);
-        const hasMatches = dayMatches.length > 0;
-
-        let stripesHtml = "";
-        if (hasMatches) {
-          stripesHtml = `<div class="cell-stripes-container">` + dayMatches.map(m => {
-            const stripeClass = getSportStripeClass(m.pageKey, m.ar ? m.ar.tournament : "");
-            const label = getShortGameLabel(m, currentLang);
-            return `<span class="event-stripe ${stripeClass}" title="${label}">${label}</span>`;
-          }).join('') + `</div>`;
-        }
-
-        html += `
-          <td class="${hasMatches ? 'has-event' : ''}" data-date="${dateStr}">
-            <span class="cell-date">${day}</span>
-            ${stripesHtml}
-          </td>
-        `;
-      }
-
-      const remainingCells = (7 - ((firstDay + totalDays) % 7)) % 7;
-      for (let j = 0; j < remainingCells; j++) {
-        html += `<td></td>`;
-      }
-      html += "</tr>";
-
-      tbody.innerHTML = html;
-
-      tbody.querySelectorAll("td.has-event").forEach(cell => {
-        cell.addEventListener("click", () => {
-          const dStr = cell.getAttribute("data-date");
-          const matches = activeRoster.filter(m => m.date === dStr);
-          if (matches.length === 1) {
-            openGameModal(matches[0].id);
-          } else if (matches.length > 1) {
-            const lang = currentLang;
-            const gamesSummary = matches.map((m, idx) => {
-              const d = m[lang] || m.ar;
-              return `${idx + 1}. [${d.tournament}] ${d.teamA} V/S ${d.teamB} (${m.time}) @ ${d.location}`;
-            }).join("\n\n");
-
-            showModal({
-              title: lang === "ar" ? `مباريات يوم ${dStr}` : `Fixtures on ${dStr}`,
-              tournament: lang === "ar" ? `${matches.length} مباريات مجدولة` : `${matches.length} Scheduled Matches`,
-              teams: lang === "ar" ? "جدول المنافسات اليومية" : "Daily Match Schedule",
-              date: dStr,
-              time: matches[0].time,
-              venue: matches[0][lang] ? matches[0][lang].location : matches[0].ar.location,
-              score: lang === "ar" ? "مباريات متعددة" : "Multiple Matches",
-              notes: gamesSummary,
-              mediaType: null,
-              imgUrl: null,
-              previewUrl: null,
-              rawLink: null
-            });
-          }
-        });
-      });
-    }
-
-    function renderMatchCard(match) {
-      const data = match[currentLang] || match.ar;
-      const dict = i18n[currentLang];
-      const hasScore = match.score && match.score.trim() !== "";
-
-      return `
-        <div class="match-item" onclick="openGameModal('${match.id}')">
-          <div class="match-teams-title">
-            <span>${data.teamA}</span>
-            <span class="vs-accent">V/S</span>
-            <span>${data.teamB}</span>
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2>${sec.title}</h2>
+            <button class="btn btn-past" onclick="showView('past-games')">جميع المباريات والفعاليات السابقة</button>
           </div>
-          <div class="match-meta-line">
-            <span class="meta-label">${dict.dateLbl}</span>
-            <span>${match.date}</span>
+          <h3 style="margin-bottom:10px; color:var(--moe-blue-dark);">نبذة عنا</h3>
+          ${aboutHtml}
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>الفعاليات والبطولات القادمة</h2>
+            <button class="btn btn-past" onclick="showView('past-games')">عرض الفعاليات السابقة (كل الأقسام)</button>
           </div>
-          <div class="match-meta-line">
-            <span class="meta-label">${dict.timeLbl}</span>
-            <span>${match.time}</span>
-          </div>
-          <div class="match-meta-line">
-            <span class="meta-label">${dict.locationLbl}</span>
-            <span>📍 ${data.location}</span>
-          </div>
-          <div class="match-score-footer">
-            <span class="meta-label">${dict.scoreLbl}</span>
-            <span class="score-badge ${hasScore ? '' : 'pending'}">
-              ${hasScore ? match.score : dict.scorePending}
-            </span>
-          </div>
+          ${upcomingHtml}
         </div>
       `;
     }
 
-    function distributeMatches(filterPage = "home") {
-      const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const upcomingGrid = document.getElementById("upcoming-matches-grid");
-      const finishedGrid = document.getElementById("finished-matches-grid");
-      const dict = i18n[currentLang];
-
-      let list = activeRoster;
-      if (filterPage !== "home" && filterPage !== "all" && filterPage !== "media") {
-        list = activeRoster.filter(g => g.pageKey === filterPage);
+    // Render Past Games (All Sections)
+    function renderPastGames() {
+      const past = getAllEvents().filter(ev => !isUpcoming(ev)).sort((a, b) => b.endDate.localeCompare(a.endDate));
+      const tbody = document.getElementById('past-games-tbody');
+      if (!past.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">لا توجد فعاليات سابقة.</td></tr>`;
+        return;
       }
-
-      const upcoming = [];
-      const finished = [];
-
-      list.forEach(game => {
-        const gameTime = parseMatchTimestamp(game.date);
-        const hasScore = game.score && game.score.trim() !== "";
-        if (hasScore || (gameTime > 0 && gameTime < todayMidnight)) {
-          finished.push(game);
-        } else {
-          upcoming.push(game);
-        }
-      });
-
-      upcoming.sort((a, b) => parseMatchTimestamp(a.date) - parseMatchTimestamp(b.date));
-      finished.sort((a, b) => parseMatchTimestamp(b.date) - parseMatchTimestamp(a.date));
-
-      upcomingGrid.innerHTML = upcoming.length === 0
-        ? `<div class="empty-note">${dict.noUpcoming}</div>`
-        : upcoming.map(renderMatchCard).join("");
-
-      finishedGrid.innerHTML = finished.length === 0
-        ? `<div class="empty-note">${dict.noFinished}</div>`
-        : finished.map(renderMatchCard).join("");
+      tbody.innerHTML = past.map(ev => `
+        <tr>
+          <td><span class="badge badge-gray">${ev.sectionTitle}</span></td>
+          <td><strong>${ev.title}</strong></td>
+          <td>${ev.stage}</td>
+          <td>${ev.venue}</td>
+          <td>${ev.dateText}</td>
+          <td>${ev.period}</td>
+        </tr>
+      `).join('');
     }
 
-    function renderGallery(pageFilter = null) {
-      const gallery = document.getElementById("photo-gallery-grid");
-      const dict = i18n[currentLang];
-      let items = mediaGallery;
-      if (pageFilter) {
-        items = mediaGallery.filter(m => m.pageKey === pageFilter);
+    // Render Upcoming Calendar on Home
+    const MONTH_NAMES_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    const DAY_NAMES_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const label = document.getElementById('calendar-month-label');
+      label.textContent = `${MONTH_NAMES_AR[calMonth]} ${calYear}`;
+
+      const grid = document.getElementById('calendar-grid');
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const upcomingEvents = getAllEvents().filter(isUpcoming);
+
+      let html = DAY_NAMES_AR.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell empty"></div>`;
       }
 
-      if (items.length === 0) {
-        gallery.innerHTML = `<div class="empty-note">${dict.noMedia}</div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = upcomingEvents.filter(ev => ev.sortDate <= dateStr && ev.endDate >= dateStr);
+        const isToday = (calYear === TODAY.getFullYear() && calMonth === TODAY.getMonth() && day === TODAY.getDate());
+
+        html += `<div class="cal-cell ${isToday ? 'today' : ''}">
+          <div class="cal-date-num">${day}</div>
+          ${dayEvents.slice(0, 3).map(ev => {
+            const cls = ev.sectionKey === 'sec-scouts' ? 'scouts' : 'sports';
+            return `<div class="cal-event-pill ${cls}" title="${ev.title} (${ev.sectionTitle})" onclick="showView('${ev.sectionKey}')">${ev.title}</div>`;
+          }).join('')}
+          ${dayEvents.length > 3 ? `<div style="font-size:0.7rem; color:var(--moe-blue);">+${dayEvents.length - 3} أخرى</div>` : ''}
+        </div>`;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    // Department Head Login Modal
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.add('open');
+    }
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('open');
+    }
+
+    function loginDepartmentHead() {
+      const email = document.getElementById('head-email').value.trim().toLowerCase();
+      const errorBox = document.getElementById('login-error');
+      const head = DEPARTMENT_HEADS.find(h => h.email.toLowerCase() === email);
+
+      if (!head) {
+        errorBox.textContent = "البريد الإلكتروني غير مسجل ضمن قائمة رؤساء الأقسام المعتمدين.";
+        errorBox.style.display = "block";
         return;
       }
 
-      gallery.innerHTML = items.map((item) => {
-        const originalIdx = mediaGallery.indexOf(item);
-        const itemData = item[currentLang] || item.ar;
-        const isVideo = item.mediaType === "video";
-        return `
-          <div class="media-card" onclick="openPhotoModal(${originalIdx})">
-            <span class="media-badge-icon">${isVideo ? (currentLang === 'ar' ? '▶ فيديو' : '▶ Video') : (currentLang === 'ar' ? '📷 صورة' : '📷 Photo')}</span>
-            <img src="${item.imgUrl}" alt="${itemData.title}" class="media-thumb" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80';" />
-            <div class="media-caption-area">
-              <div class="media-custom-title">${itemData.title}</div>
-              <div class="media-tournament-tag">${itemData.tournament}</div>
-            </div>
+      errorBox.style.display = "none";
+      document.getElementById('login-form-area').style.display = "none";
+      document.getElementById('approval-dashboard').style.display = "block";
+      document.getElementById('logged-head-info').textContent = `${head.name} (${head.email})`;
+      renderPendingPhotos();
+    }
+
+    function logoutDepartmentHead() {
+      document.getElementById('login-form-area').style.display = "block";
+      document.getElementById('approval-dashboard').style.display = "none";
+      document.getElementById('head-email').value = "";
+    }
+
+    function renderPendingPhotos() {
+      const list = document.getElementById('pending-photos-list');
+      if (!pendingPhotos.length) {
+        list.innerHTML = `<div class="empty-state">لا توجد صور معلقة للمراجعة حالياً.</div>`;
+        return;
+      }
+      list.innerHTML = pendingPhotos.map(p => `
+        <div class="approval-item" id="photo-${p.id}">
+          <img src="${p.url}" alt="${p.title}" />
+          <div style="flex:1;">
+            <strong>${p.title}</strong>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${p.section}</div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-success" onclick="moderatePhoto('${p.id}', 'approve')">اعتماد</button>
+            <button class="btn btn-danger" onclick="moderatePhoto('${p.id}', 'reject')">رفض</button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function openPhotoModal(idx) {
-      const item = mediaGallery[idx];
-      if (!item) return;
-      const data = item[currentLang] || item.ar;
-      
-      showModal({
-        title: data.title,
-        tournament: data.tournament,
-        teams: currentLang === "ar" ? "معرض صور وفيديوهات الأنشطة الرياضية" : "Physical Education Sports Media Gallery",
-        date: "2026-12",
-        time: "",
-        venue: currentLang === "ar" ? "وزارة التربية والتعليم - مملكة البحرين" : "Ministry of Education - Bahrain",
-        score: item.mediaType === "video" ? (currentLang === "ar" ? "تسجيل مرئي" : "Video Recording") : (currentLang === "ar" ? "صورة توثيقية" : "Official Photo"),
-        notes: data.desc || data.title,
-        mediaType: item.mediaType,
-        imgUrl: item.imgUrl,
-        previewUrl: item.previewUrl,
-        rawLink: item.rawLink
-      });
-    }
-
-    function showModal(data) {
-      document.getElementById("modalTitle").innerText = data.title || "";
-      document.getElementById("modalTournament").innerText = data.tournament || "";
-      document.getElementById("modalTeams").innerText = data.teams || "—";
-      document.getElementById("modalDateTime").innerText = `${data.date || ""} ${data.time ? " | " + data.time : ""}`;
-      document.getElementById("modalVenue").innerText = data.venue || data.location || "";
-      document.getElementById("modalScore").innerText = data.score || (currentLang === "ar" ? "قادمة" : "Upcoming");
-      document.getElementById("modalNotes").innerText = data.notes || "—";
-
-      const mediaContainer = document.getElementById("modalMediaContainer");
-      const externalLink = document.getElementById("modalExternalLink");
-      const externalLinkText = document.getElementById("modalExternalLinkText");
-
-      if (data.mediaType === "video" && data.previewUrl) {
-        mediaContainer.style.display = "flex";
-        mediaContainer.innerHTML = `<iframe src="${data.previewUrl}" allow="autoplay" allowfullscreen></iframe>`;
-      } else if (data.imgUrl) {
-        mediaContainer.style.display = "flex";
-        mediaContainer.innerHTML = `<img src="${data.imgUrl}" alt="${data.title}" />`;
-      } else {
-        mediaContainer.style.display = "none";
-        mediaContainer.innerHTML = "";
-      }
-
-      if (data.rawLink) {
-        externalLink.style.display = "inline-flex";
-        externalLink.href = data.rawLink;
-        externalLinkText.innerText = i18n[currentLang].viewOriginalMedia;
-      } else {
-        externalLink.style.display = "none";
-      }
-
-      document.getElementById("detailsModal").classList.add("active");
-    }
-
-    function closeModal() {
-      const modal = document.getElementById("detailsModal");
-      modal.classList.remove("active");
-      document.getElementById("modalMediaContainer").innerHTML = "";
-    }
-
-    function openGameModal(matchId) {
-      const match = activeRoster.find(g => g.id === matchId);
-      if (!match) return;
-      const data = match[currentLang] || match.ar;
-      showModal({
-        title: `${data.teamA} V/S ${data.teamB}`,
-        tournament: data.tournament,
-        teams: `${data.teamA} V/S ${data.teamB}`,
-        date: match.date,
-        time: match.time,
-        venue: data.location,
-        score: match.score,
-        notes: data.notes,
-        mediaType: null,
-        imgUrl: null,
-        previewUrl: null,
-        rawLink: null
-      });
-    }
-
-    function switchTournamentPage(pageKey) {
-      currentPage = pageKey;
-      const pageInfo = tournamentPagesData[pageKey] || tournamentPagesData.home;
-      const infoText = pageInfo[currentLang] || pageInfo.ar;
-
-      document.querySelectorAll(".tournament-pill-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
-      });
-
-      if (pageKey === "home") {
-        const currentPeriod = getCurrentCatalogMonth();
-        selectedYear = currentPeriod.year;
-        selectedMonth = currentPeriod.month;
-        renderMonthSelector();
-        renderCalendarGrid();
-      }
-
-      document.getElementById("calendarSection").style.display = pageInfo.showCalendar ? "block" : "none";
-      document.getElementById("tournamentAboutTitle").innerText = infoText.title;
-      document.getElementById("tournamentAboutDesc").innerText = infoText.desc;
-      document.getElementById("btnBackHome").style.display = pageKey === "home" ? "none" : "inline-block";
-
-      distributeMatches(pageKey);
-
-      const gallerySection = document.getElementById("gallerySection");
-      const upcomingCard = document.getElementById("upcomingMatchesCard");
-      const finishedCard = document.getElementById("finishedMatchesCard");
-
-      if (pageKey === "media") {
-        gallerySection.style.display = "block";
-        renderGallery(null);
-        upcomingCard.style.display = "none";
-        finishedCard.style.display = "none";
-      } else {
-        upcomingCard.style.display = "block";
-        finishedCard.style.display = "block";
-        if (pageInfo.showGallery) {
-          gallerySection.style.display = "block";
-          renderGallery(pageKey === "home" ? null : pageKey);
-        } else {
-          gallerySection.style.display = "none";
-        }
+    function moderatePhoto(id, action) {
+      pendingPhotos = pendingPhotos.filter(p => p.id !== id);
+      renderPendingPhotos();
+      if (APPS_SCRIPT_URL) {
+        fetch(`${APPS_SCRIPT_URL}?action=${action}&id=${encodeURIComponent(id)}`).catch(() => {});
       }
     }
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      const dict = i18n[lang];
-
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-      document.getElementById("brandTitle").innerText = dict.brandTitle;
-      document.getElementById("brandSubtitle").innerText = dict.brandSubtitle;
-
-      document.querySelectorAll(".uploadBtnText").forEach(el => el.innerText = dict.uploadBtnText);
-      document.querySelectorAll(".langToggleBtn").forEach(el => el.innerText = lang === "ar" ? "English" : "العربية");
-
-      document.getElementById("pillHome").innerText = dict.pillHome;
-      document.getElementById("pillFootball").innerText = dict.pillFootball;
-      document.getElementById("pillBasketball").innerText = dict.pillBasketball;
-      document.getElementById("pillEsports").innerText = dict.pillEsports;
-      document.getElementById("pillExcellence").innerText = dict.pillExcellence;
-      document.getElementById("pillMedia").innerText = dict.pillMedia;
-
-      document.getElementById("calendarTitle").innerText = dict.calendarTitle;
-      document.getElementById("calendarHint").innerText = dict.calendarHint;
-      document.getElementById("upcomingMatchesHeading").innerText = dict.upcomingHeading;
-      document.getElementById("upcomingMatchesHint").innerText = dict.upcomingHint;
-      document.getElementById("finishedMatchesHeading").innerText = dict.finishedHeading;
-      document.getElementById("finishedMatchesHint").innerText = dict.finishedHint;
-      document.getElementById("galleryHeading").innerText = dict.galleryHeading;
-      document.getElementById("galleryHint").innerText = dict.galleryHint;
-      document.getElementById("venuesTitle").innerText = dict.venuesTitle;
-      document.getElementById("btnBackHome").innerText = dict.btnBackHome;
-
-      document.getElementById("lblTournament").innerText = dict.lblTournament;
-      document.getElementById("lblTeams").innerText = dict.lblTeams;
-      document.getElementById("lblDateTime").innerText = dict.lblDateTime;
-      document.getElementById("lblVenue").innerText = dict.lblVenue;
-      document.getElementById("lblScore").innerText = dict.lblScore;
-      document.getElementById("lblNotes").innerText = dict.lblNotes;
-
-      document.getElementById("venuesList").innerHTML = dict.venues.map(v => `<li class="venue-item">${v}</li>`).join("");
-      document.getElementById("calendarWeekDays").innerHTML = dict.weekDays.map(d => `<th>${d}</th>`).join("");
-
-      renderMonthSelector();
-      renderCalendarGrid();
-      switchTournamentPage(currentPage);
-      renderGallery(currentPage === "home" ? null : (currentPage === "media" ? null : currentPage));
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("venuesList").innerHTML = i18n.ar.venues.map(v => `<li class="venue-item">${v}</li>`).join("");
-      document.getElementById("calendarWeekDays").innerHTML = i18n.ar.weekDays.map(d => `<th>${d}</th>`).join("");
-
-      renderMonthSelector();
-      renderCalendarGrid();
-      syncGoogleSheetData();
-      syncMediaData();
-
-      const track = document.getElementById("tournamentsTrack");
-      document.getElementById("scrollPrevBtn").addEventListener("click", () => {
-        const isRtl = document.documentElement.dir === "rtl";
-        track.scrollBy({ left: isRtl ? 160 : -160, behavior: "smooth" });
-      });
-      document.getElementById("scrollNextBtn").addEventListener("click", () => {
-        const isRtl = document.documentElement.dir === "rtl";
-        track.scrollBy({ left: isRtl ? -160 : 160, behavior: "smooth" });
-      });
-
-      document.querySelectorAll(".tournament-pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          switchTournamentPage(btn.getAttribute("data-page"));
-        });
-      });
-
-      document.getElementById("btnBackHome").addEventListener("click", () => {
-        switchTournamentPage("home");
-      });
-
-      document.querySelectorAll(".langToggleBtn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          setLanguage(currentLang === "ar" ? "en" : "ar");
-        });
-      });
-
-      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      document.getElementById("detailsModal").addEventListener("click", (e) => {
-        if (e.target === document.getElementById("detailsModal")) closeModal();
-      });
-    });
+    // Initialize
+    renderCalendar();
   </script>
 </body>
 </html>
