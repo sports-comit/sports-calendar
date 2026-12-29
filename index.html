@@ -20,8 +20,6 @@
       --card-border: rgba(118, 130, 142, 0.28);
       --text-main: #f4f6f9;
       --text-muted: #b0bac5;
-      --success: #1b8a5a;
-      --danger: #d64545;
       --radius: 14px;
     }
 
@@ -106,7 +104,7 @@
     }
     .btn-navy:hover { background: var(--navy-light); }
 
-    /* Navigation Bar */
+    /* Desktop Navigation Bar */
     .nav-bar {
       background: var(--bg-dark);
       border-bottom: 1px solid var(--card-border);
@@ -325,9 +323,123 @@
     .view-section { display: none; }
     .view-section.active { display: block; }
 
+    /* ====== MOBILE-ONLY OPTION C: FIXED BOTTOM BAR & SECTIONS SHEET ====== */
+    .mobile-bottom-bar { display: none; }
+    .mobile-sheet-backdrop { display: none; }
+
     @media (max-width: 768px) {
-      .brand-title h1 { font-size: 1.1rem; }
-      .cal-slide-card { flex: 0 0 250px; }
+      .site-header {
+        position: static;
+        padding: 12px 16px;
+      }
+      .header-actions { display: none; }
+      .nav-bar { display: none; }
+      .card-header .btn-orange { display: none; }
+      .brand-title h1 { font-size: 1.12rem; }
+      .brand-title p { font-size: 0.78rem; }
+
+      .container {
+        margin: 14px auto;
+        padding: 0 12px 92px; /* space for fixed bottom bar */
+      }
+
+      .card {
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .cal-slide-card { flex: 0 0 245px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .photo-card img { height: 130px; }
+
+      /* Fixed Bottom Bar */
+      .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--bg-dark);
+        border-top: 2px solid var(--orange);
+        z-index: 200;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        justify-content: space-around;
+        gap: 6px;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
+      }
+
+      .mb-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 10px 6px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .mb-btn.active {
+        background: rgba(219, 82, 39, 0.2);
+        color: #fff;
+        border: 1px solid rgba(219, 82, 39, 0.55);
+      }
+
+      /* Slide-up Sections Sheet */
+      .mobile-sheet-backdrop.open {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(4px);
+        z-index: 300;
+        align-items: flex-end;
+      }
+
+      .mobile-sheet {
+        width: 100%;
+        background: var(--card-bg);
+        border-top: 2px solid var(--orange);
+        border-radius: 18px 18px 0 0;
+        padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      .mobile-sheet h3 {
+        color: #fff;
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+
+      .sheet-item {
+        width: 100%;
+        text-align: right;
+        background: rgba(2, 54, 97, 0.35);
+        border: 1px solid var(--card-border);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.94rem;
+        font-weight: 700;
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      .sheet-item.active {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
     }
   </style>
 </head>
@@ -347,7 +459,7 @@
     </div>
   </header>
 
-  <!-- Navigation Tabs (All 6 Sections) -->
+  <!-- Desktop Navigation Tabs (Unchanged on Web) -->
   <nav class="nav-bar">
     <div class="nav-inner">
       <button class="nav-tab active" data-view="home" onclick="showView('home')">الرئيسية (التقويم والصور)</button>
@@ -415,6 +527,26 @@
     </section>
 
   </main>
+
+  <!-- Mobile-Only Fixed Bottom Bar (Option C) -->
+  <nav class="mobile-bottom-bar" aria-label="التنقل السريع">
+    <button class="mb-btn active" id="mb-home" onclick="showView('home')">الرئيسية</button>
+    <button class="mb-btn" id="mb-sections" onclick="toggleMobileSheet(true)">الأقسام</button>
+    <button class="mb-btn" id="mb-past" onclick="showView('past-games')">السابقة</button>
+  </nav>
+
+  <!-- Mobile-Only Slide-up Sections Sheet -->
+  <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" onclick="if(event.target===this) toggleMobileSheet(false)">
+    <div class="mobile-sheet">
+      <h3>اختر القسم</h3>
+      <button class="sheet-item" data-view="sec-sports-activities" onclick="showView('sec-sports-activities')">قسم الأنشطة الرياضية</button>
+      <button class="sheet-item" data-view="sec-scouts" onclick="showView('sec-scouts')">قسم الأنشطة الكشفية</button>
+      <button class="sheet-item" data-view="sec-facilities" onclick="showView('sec-facilities')">قسم التجهيزات والمرافق الرياضية</button>
+      <button class="sheet-item" data-view="sec-teams" onclick="showView('sec-teams')">قسم المنتخبات الطلابية والمسابقات الرياضية</button>
+      <button class="sheet-item" data-view="sec-support" onclick="showView('sec-support')">قسم الدعم والتطوير الرياضي</button>
+      <button class="sheet-item" data-view="sec-guides" onclick="showView('sec-guides')">قسم المرشدات</button>
+    </div>
+  </div>
 
   <script>
     // ====== CONFIGURATION ======
@@ -555,7 +687,6 @@
       return list;
     }
 
-    // Helper: Convert Google Drive sharing links to direct displayable image URLs
     function toDirectDriveImgUrl(url) {
       if (!url) return "";
       const match = url.match(/[-\w]{25,}/);
@@ -565,7 +696,6 @@
       return url;
     }
 
-    // Load photos from your live Google Sheet (MEDIA_CSV_URL)
     async function loadMediaPhotos() {
       const gallery = document.getElementById('home-photo-gallery');
       if (!MEDIA_CSV_URL) {
@@ -583,10 +713,11 @@
           if (!rawUrl) return;
           const lowerRow = cols.join(" ").toLowerCase();
           if (lowerRow.includes("rejected") || lowerRow.includes("مرفوض")) return;
-          const imgUrl = toDirectDriveImgUrl(rawUrl);
-          const title = cols[1] || "صورة من الفعالية";
-          const section = cols[2] || "إدارة التربية الرياضية";
-          photos.push({ title, section, url: imgUrl });
+          photos.push({
+            title: cols[1] || "صورة من الفعالية",
+            section: cols[2] || "إدارة التربية الرياضية",
+            url: toDirectDriveImgUrl(rawUrl)
+          });
         });
         if (!photos.length) {
           gallery.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">لا توجد صور للعرض حالياً.</div>`;
@@ -606,36 +737,22 @@
       }
     }
 
-    // Load original site's games into "قسم المنتخبات الطلابية والمسابقات الرياضية" if configured
-    async function loadOriginalTeamMatches() {
-      if (!MATCHES_CSV_URL) return;
-      try {
-        const res = await fetch(MATCHES_CSV_URL);
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).filter(r => r.trim()).slice(1);
-        rows.forEach(row => {
-          const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
-          if (!cols.length || !cols[0]) return;
-          const dateVal = cols[0] || "";
-          SECTIONS["sec-teams"].events.push({
-            title: cols[1] || cols[2] || "مباراة",
-            stage: cols[4] || "المنتخبات الطلابية",
-            venue: cols[3] || "—",
-            dateText: dateVal,
-            sortDate: /^\d{4}-\d{2}-\d{2}/.test(dateVal) ? dateVal.slice(0, 10) : "2027-01-01",
-            endDate: /^\d{4}-\d{2}-\d{2}/.test(dateVal) ? dateVal.slice(0, 10) : "2027-01-01",
-            period: "—"
-          });
-        });
-        renderCalendarSlider();
-      } catch (e) {
-        console.warn("Could not load MATCHES_CSV_URL:", e);
-      }
+    function toggleMobileSheet(open) {
+      document.getElementById('mobile-sheet-backdrop').classList.toggle('open', open);
     }
 
-    // Navigation
     function showView(viewId) {
+      toggleMobileSheet(false);
+
+      // Desktop tabs
       document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+      // Mobile bottom bar
+      document.getElementById('mb-home').classList.toggle('active', viewId === 'home');
+      document.getElementById('mb-past').classList.toggle('active', viewId === 'past-games');
+      document.getElementById('mb-sections').classList.toggle('active', Boolean(SECTIONS[viewId]));
+      // Mobile sheet items
+      document.querySelectorAll('.sheet-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
       if (viewId === 'home') {
         document.getElementById('view-home').classList.add('active');
@@ -651,7 +768,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Render Swipeable Horizontal Calendar on Home
     function renderCalendarSlider() {
       const slider = document.getElementById('calendar-slider');
       const upcoming = getAllUniqueEvents().filter(isUpcoming).sort((a, b) => a.sortDate.localeCompare(b.sortDate));
@@ -670,7 +786,6 @@
       `).join('');
     }
 
-    // Render Section Page: About Us -> Upcoming Games -> Past Games Button
     function renderSectionDetail(secKey) {
       const sec = SECTIONS[secKey];
       const upcoming = sec.events.filter(isUpcoming);
@@ -726,7 +841,6 @@
       `;
     }
 
-    // Render Past Games (All 6 Sections, Deduplicated & Spell-Checked)
     function renderPastGames() {
       const past = getAllUniqueEvents().filter(ev => !isUpcoming(ev)).sort((a, b) => b.endDate.localeCompare(a.endDate));
       const tbody = document.getElementById('past-games-tbody');
@@ -748,7 +862,6 @@
 
     // Initialize
     renderCalendarSlider();
-    loadOriginalTeamMatches();
     loadMediaPhotos();
   </script>
 </body>
